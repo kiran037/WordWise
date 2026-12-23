@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="WordWise is a modern English vocabulary learning platform featuring curated words, daily vocabulary, interactive quizzes, bookmarks, and real-time progress tracking." />
+  <title>WordWise — English Vocabulary Learning Platform</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem("wordwise_theme");
+        var theme = raw === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-shell" id="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-header">
+        <button type="button" class="brand" data-nav="dashboard" aria-label="WordWise home">
+          <img src="assets/images/logo.svg" alt="" class="brand-logo" width="34" height="34" />
+          <div class="brand-text">
+            <span class="brand-name">WordWise</span>
+            <span class="brand-subtitle">Vocabulary Studio</span>
+          </div>
+        </button>
+        <button type="button" class="icon-btn sidebar-collapse-btn" id="sidebar-collapse-btn" aria-label="Collapse sidebar" title="Collapse sidebar" data-tooltip="Collapse sidebar">
+          <span data-icon="panel-left"></span>
+        </button>
+        <button type="button" class="icon-btn sidebar-close-btn" id="sidebar-close-btn" aria-label="Close navigation menu">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Sections">
+        <div class="nav-group">
+          <span class="nav-group-label">Learn</span>
+          <button type="button" class="nav-item is-active" data-nav="dashboard" data-tooltip="Dashboard">
+            <span class="nav-icon" data-icon="layout-dashboard"></span>
+            <span class="nav-label">Dashboard</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="vocabulary" data-tooltip="Vocabulary">
+            <span class="nav-icon" data-icon="book-open"></span>
+            <span class="nav-label">Vocabulary</span>
+            <span class="nav-badge" id="nav-vocab-count">0</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="word-of-day" data-tooltip="Word of the Day">
+            <span class="nav-icon" data-icon="sparkles"></span>
+            <span class="nav-label">Word of the Day</span>
+            <span class="nav-dot" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-group-label">Practice</span>
+          <button type="button" class="nav-item" data-nav="quiz" data-tooltip="Quiz">
+            <span class="nav-icon" data-icon="brain"></span>
+            <span class="nav-label">Interactive Quiz</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="progress" data-tooltip="Progress">
+            <span class="nav-icon" data-icon="bar-chart-3"></span>
+            <span class="nav-label">Progress</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="bookmarks" data-tooltip="Bookmarks">
+            <span class="nav-icon" data-icon="bookmark"></span>
+            <span class="nav-label">Bookmarks</span>
+            <span class="nav-badge" id="nav-bookmark-count">0</span>
+          </button>
+        </div>
+
+        <div class="nav-group nav-group-bottom">
+          <span class="nav-group-label">System</span>
+          <button type="button" class="nav-item" data-nav="settings" data-tooltip="Settings">
+            <span class="nav-icon" data-icon="settings"></span>
+            <span class="nav-label">Settings</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-progress-card">
+          <div class="sidebar-progress-top">
+            <span class="sidebar-progress-title">Mastery Progress</span>
+            <span class="sidebar-progress-pct" id="sidebar-progress-pct">0%</span>
+          </div>
+          <div class="progress-track progress-track-sm">
+            <div class="progress-fill" id="sidebar-progress-fill" style="width: 0%"></div>
+          </div>
+          <p class="sidebar-progress-meta" id="sidebar-progress-meta">0 of 0 words learned</p>
+        </div>
+        <div class="sidebar-college">
+          <span>Academic Project</span>
+          <strong>Neelam Goswami</strong>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-column">
+      <!-- Top Header Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+            <span data-icon="menu"></span>
+          </button>
+          <div class="topbar-heading">
+            <span class="topbar-breadcrumb">WordWise</span>
+            <span class="topbar-sep" aria-hidden="true">/</span>
+            <h1 class="topbar-title" id="topbar-title">Dashboard</h1>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="topbar-search-btn" id="topbar-search-btn" aria-label="Search vocabulary library">
+            <span data-icon="search"></span>
+            <span class="topbar-search-text">Search words...</span>
+            <kbd class="kbd">/</kbd>
+          </button>
+
+          <button type="button" class="topbar-pill-btn" data-nav="word-of-day" title="Open today's featured word">
+            <span data-icon="sparkles"></span>
+            <span class="topbar-pill-word" id="topbar-wotd-word">Daily Word</span>
+          </button>
+
+          <button type="button" class="icon-btn theme-toggle-btn" id="topbar-theme-btn" aria-label="Toggle color theme" title="Toggle light/dark theme">
+            <span class="theme-icon-sun" data-icon="sun"></span>
+            <span class="theme-icon-moon" data-icon="moon"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Dynamic Content -->
+      <main id="main-content" class="main-content" tabindex="-1">
+        <section id="view-dashboard" class="page-view is-active" aria-label="Dashboard"></section>
+        <section id="view-vocabulary" class="page-view" aria-label="Vocabulary Library" hidden></section>
+        <section id="view-word-of-day" class="page-view" aria-label="Word of the Day" hidden></section>
+        <section id="view-quiz" class="page-view" aria-label="Interactive Quiz" hidden></section>
+        <section id="view-progress" class="page-view" aria-label="Progress Tracking" hidden></section>
+        <section id="view-bookmarks" class="page-view" aria-label="Bookmarks and Saved Words" hidden></section>
+        <section id="view-settings" class="page-view" aria-label="Settings" hidden></section>
+      </main>
+
+      <!-- Subtle Footer -->
+      <footer class="app-footer">
+        <p>WordWise &middot; English Vocabulary Learning Platform</p>
+        <p>Neelam Goswami &middot; All progress saved locally in your browser</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Word Detail Modal -->
+  <div class="modal-overlay" id="word-modal" role="dialog" aria-modal="true" aria-labelledby="word-modal-title" hidden>
+    <div class="modal-panel" role="document">
+      <div class="modal-header">
+        <div class="modal-badges" id="word-modal-badges"></div>
+        <button type="button" class="icon-btn" id="word-modal-close" aria-label="Close word details">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+      <div class="modal-body" id="word-modal-body"></div>
+      <div class="modal-footer" id="word-modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog Modal -->
+  <div class="modal-overlay" id="confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-modal-title" aria-describedby="confirm-modal-desc" hidden>
+    <div class="modal-panel modal-panel-sm" role="document">
+      <div class="confirm-content">
+        <div class="confirm-icon" id="confirm-modal-icon">
+          <span data-icon="alert-triangle"></span>
+        </div>
+        <h2 class="confirm-title" id="confirm-modal-title">Confirm Action</h2>
+        <p class="confirm-desc" id="confirm-modal-desc">Are you sure you want to proceed?</p>
+      </div>
+      <div class="modal-footer confirm-footer">
+        <button type="button" class="btn btn-secondary" id="confirm-cancel-btn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirm-ok-btn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Region -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scripts (standard order for universal file:// and static hosting support) -->
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/vocabulary.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
