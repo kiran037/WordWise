@@ -1,0 +1,10 @@
+.next
+node_modules
+out
+coverage
+js
+css
+assets
+*.pptx
+Presentation_Notes.md
+supabase/migrations

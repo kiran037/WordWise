@@ -109,7 +109,7 @@
             "</div>" +
             '<div class="about-kv-item">' +
               '<div class="about-kv-label">College</div>' +
-              '<div class="about-kv-val">Neelam Goswami</div>' +
+              '<div class="about-kv-val">English Learning Studio</div>' +
             "</div>" +
             '<div class="about-kv-item">' +
               '<div class="about-kv-label">Vocabulary Database</div>' +

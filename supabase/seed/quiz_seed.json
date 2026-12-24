@@ -1,0 +1,1022 @@
+[
+  {
+    "seedKey": "seed-q-daily-english-abundant",
+    "wordSlug": "abundant",
+    "word": "Abundant",
+    "categorySlug": "daily-english",
+    "questionType": "word",
+    "difficulty": "Elementary",
+    "questionText": "Which word or phrase matches this definition? \"Existing or available in large quantities; plentiful.\"",
+    "options": [
+      "Arrange",
+      "Abundant",
+      "Opportunity",
+      "Flexible"
+    ],
+    "correctAnswer": "Abundant",
+    "explanation": "Abundant: Existing or available in large quantities; plentiful. Example: \"The orchard produced an abundant harvest of apples this autumn.\""
+  },
+  {
+    "seedKey": "seed-q-daily-english-benevolent",
+    "wordSlug": "benevolent",
+    "word": "Benevolent",
+    "categorySlug": "daily-english",
+    "questionType": "meaning",
+    "difficulty": "Intermediate",
+    "questionText": "Which option best defines \"Benevolent\"?",
+    "options": [
+      "Well-meaning, kind, and genuinely helpful to others.",
+      "To travel regularly between home and work or school.",
+      "To make an effort to achieve something difficult.",
+      "Done quickly and without unnecessary delay; punctual."
+    ],
+    "correctAnswer": "Well-meaning, kind, and genuinely helpful to others.",
+    "explanation": "Benevolent: Well-meaning, kind, and genuinely helpful to others. Example: \"A benevolent neighbor brought warm soup when our family was unwell.\""
+  },
+  {
+    "seedKey": "seed-q-daily-english-candid",
+    "wordSlug": "candid",
+    "word": "Candid",
+    "categorySlug": "daily-english",
+    "questionType": "meaning",
+    "difficulty": "Elementary",
+    "questionText": "Which option best defines \"Candid\"?",
+    "options": [
+      "Free time when one is not working or studying.",
+      "Done quickly and without unnecessary delay; punctual.",
+      "To make an effort to achieve something difficult.",
+      "Truthful, straightforward, and frank in expression."
+    ],
+    "correctAnswer": "Truthful, straightforward, and frank in expression.",
+    "explanation": "Candid: Truthful, straightforward, and frank in expression. Example: \"Thank you for your candid advice about my study schedule.\""
+  },
+  {
+    "seedKey": "seed-q-daily-english-diligent",
+    "wordSlug": "diligent",
+    "word": "Diligent",
+    "categorySlug": "daily-english",
+    "questionType": "word",
+    "difficulty": "Elementary",
+    "questionText": "Which word or phrase matches this definition? \"Showing careful, steady, and persistent effort in work or study.\"",
+    "options": [
+      "Diligent",
+      "Annual",
+      "Alert",
+      "Efficient"
+    ],
+    "correctAnswer": "Diligent",
+    "explanation": "Diligent: Showing careful, steady, and persistent effort in work or study. Example: \"Her diligent preparation helped her pass every semester exam with confidence.\""
+  },
+  {
+    "seedKey": "seed-q-daily-english-flexible",
+    "wordSlug": "flexible",
+    "word": "Flexible",
+    "categorySlug": "daily-english",
+    "questionType": "meaning",
+    "difficulty": "Elementary",
+    "questionText": "Which option best defines \"Flexible\"?",
+    "options": [
+      "Showing careful, steady, and persistent effort in work or study.",
+      "Able to adapt easily to new conditions or bend without breaking.",
+      "To keep something undesirable from happening.",
+      "Truly what something is said to be; authentic."
+    ],
+    "correctAnswer": "Able to adapt easily to new conditions or bend without breaking.",
+    "explanation": "Flexible: Able to adapt easily to new conditions or bend without breaking. Example: \"Our study group chose a flexible schedule so everyone could attend.\""
+  },
+  {
+    "seedKey": "seed-q-daily-english-gratitude",
+    "wordSlug": "gratitude",
+    "word": "Gratitude",
+    "categorySlug": "daily-english",
+    "questionType": "meaning",
+    "difficulty": "Elementary",
+    "questionText": "Which option best defines \"Gratitude\"?",
+    "options": [
+      "The quality of being thankful and ready to show appreciation.",
+      "Done quickly and without unnecessary delay; punctual.",
+      "Trustworthy and reliable in performance or character.",
+      "To become aware of something through sight or thought."
+    ],
+    "correctAnswer": "The quality of being thankful and ready to show appreciation.",
+    "explanation": "Gratitude: The quality of being thankful and ready to show appreciation. Example: \"She expressed sincere gratitude to her mentors after graduation.\""
+  },
+  {
+    "seedKey": "seed-q-business-english-acquisition",
+    "wordSlug": "acquisition",
+    "word": "Acquisition",
+    "categorySlug": "business-english",
+    "questionType": "word",
+    "difficulty": "Upper Intermediate",
+    "questionText": "Which word or phrase matches this definition? \"The purchase of one company or asset by another.\"",
+    "options": [
+      "Asset",
+      "Retention",
+      "Invoice",
+      "Acquisition"
+    ],
+    "correctAnswer": "Acquisition",
+    "explanation": "Acquisition: The purchase of one company or asset by another. Example: \"The software acquisition expanded the firm's cloud offerings.\""
+  },
+  {
+    "seedKey": "seed-q-business-english-affiliate",
+    "wordSlug": "affiliate",
+    "word": "Affiliate",
+    "categorySlug": "business-english",
+    "questionType": "synonym",
+    "difficulty": "Upper Intermediate",
+    "questionText": "Which choice is closest in meaning to \"Affiliate\"?",
+    "options": [
+      "partner",
+      "credential",
+      "imply",
+      "trepidation"
+    ],
+    "correctAnswer": "partner",
+    "explanation": "Affiliate: A person or organization officially linked to a larger group. Example: \"The regional bank operates as an affiliate of a national group.\""
+  },
+  {
+    "seedKey": "seed-q-business-english-allocation",
+    "wordSlug": "allocation",
+    "word": "Allocation",
+    "categorySlug": "business-english",
+    "questionType": "meaning",
+    "difficulty": "Intermediate",
+    "questionText": "Which option best defines \"Allocation\"?",
+    "options": [
+      "A person or organization officially linked to a larger group.",
+      "The distribution of resources for specific purposes.",
+      "Remaining amount after all taxes and expenses are removed.",
+      "The purchase of one company or asset by another."
+    ],
+    "correctAnswer": "The distribution of resources for specific purposes.",
+    "explanation": "Allocation: The distribution of resources for specific purposes. Example: \"Careful budget allocation kept both teams properly funded.\""
+  },
+  {
+    "seedKey": "seed-q-business-english-asset",
+    "wordSlug": "asset",
+    "word": "Asset",
+    "categorySlug": "business-english",
+    "questionType": "word",
+    "difficulty": "Intermediate",
+    "questionText": "Which word or phrase matches this definition? \"A valuable item, property, or quality owned by a person or firm.\"",
+    "options": [
+      "Asset",
+      "Recession",
+      "Franchise",
+      "Acquisition"
+    ],
+    "correctAnswer": "Asset",
+    "explanation": "Asset: A valuable item, property, or quality owned by a person or firm. Example: \"Bilingual customer service is a huge asset in global markets.\""
+  },
+  {
+    "seedKey": "seed-q-business-english-audit",
+    "wordSlug": "audit",
+    "word": "Audit",
+    "categorySlug": "business-english",
+    "questionType": "synonym",
+    "difficulty": "Intermediate",
+    "questionText": "Which choice is closest in meaning to \"Audit\"?",
+    "options": [
+      "purchase",
+      "leisure",
+      "abundant",
+      "inspection"
+    ],
+    "correctAnswer": "inspection",
+    "explanation": "Audit: An official inspection of financial records or systems. Example: \"The annual financial audit confirmed all invoices matched.\""
+  },
+  {
+    "seedKey": "seed-q-business-english-bootstrap",
+    "wordSlug": "bootstrap",
+    "word": "Bootstrap",
+    "categorySlug": "business-english",
+    "questionType": "meaning",
+    "difficulty": "Upper Intermediate",
+    "questionText": "Which option best defines \"Bootstrap\"?",
+    "options": [
+      "To start and grow a business using minimal outside capital.",
+      "The formal process of sourcing and buying goods for a firm.",
+      "The distribution of resources for specific purposes.",
+      "The joining of two separate companies into one organization."
+    ],
+    "correctAnswer": "To start and grow a business using minimal outside capital.",
+    "explanation": "Bootstrap: To start and grow a business using minimal outside capital. Example: \"The founders chose to bootstrap the platform for its first two years.\""
+  },
+  {
+    "seedKey": "seed-q-academic-vocabulary-analyze",
+    "wordSlug": "analyze",
+    "word": "Analyze",
+    "categorySlug": "academic-vocabulary",
+    "questionType": "word",
+    "difficulty": "Elementary",
+    "questionText": "Which word or phrase matches this definition? \"To examine something carefully in detail to understand or explain it.\"",
+    "options": [
+      "Aggregate",
+      "Abstract",
+      "Analyze",
+      "Context"
+    ],
+    "correctAnswer": "Analyze",
+    "explanation": "Analyze: To examine something carefully in detail to understand or explain it. Example: \"In this essay, students must analyze the main causes of urban pollution.\""
+  },
+  {
+    "seedKey": "seed-q-academic-vocabulary-ambiguous",
+    "wordSlug": "ambiguous",
+    "word": "Ambiguous",
+    "categorySlug": "academic-vocabulary",
+    "questionType": "meaning",
+    "difficulty": "Intermediate",
+    "questionText": "Which option best defines \"Ambiguous\"?",
+    "options": [
+      "Logical, consistent, and clearly connected as a whole.",
+      "Including all or nearly all elements or aspects of something.",
+      "Open to more than one interpretation; not having a single clear meaning.",
+      "To provide evidence to support or prove the truth of a claim."
+    ],
+    "correctAnswer": "Open to more than one interpretation; not having a single clear meaning.",
+    "explanation": "Ambiguous: Open to more than one interpretation; not having a single clear meaning. Example: \"The wording of the exam question was ambiguous and confused several students.\""
+  },
+  {
+    "seedKey": "seed-q-academic-vocabulary-cite",
+    "wordSlug": "cite",
+    "word": "Cite",
+    "categorySlug": "academic-vocabulary",
+    "questionType": "meaning",
+    "difficulty": "Elementary",
+    "questionText": "Which option best defines \"Cite\"?",
+    "options": [
+      "Coming before the main event, decision, or final report.",
+      "The quality of being logically sound, accurate, or well-founded.",
+      "Having definite limits or a measurable end.",
+      "To refer to a book, article, or author as evidence or a source."
+    ],
+    "correctAnswer": "To refer to a book, article, or author as evidence or a source.",
+    "explanation": "Cite: To refer to a book, article, or author as evidence or a source. Example: \"Always cite at least three scholarly journals in your research paper.\""
+  },
+  {
+    "seedKey": "seed-q-academic-vocabulary-coherent",
+    "wordSlug": "coherent",
+    "word": "Coherent",
+    "categorySlug": "academic-vocabulary",
+    "questionType": "word",
+    "difficulty": "Intermediate",
+    "questionText": "Which word or phrase matches this definition? \"Logical, consistent, and clearly connected as a whole.\"",
+    "options": [
+      "Construct",
+      "Analyze",
+      "Coherent",
+      "Correlate"
+    ],
+    "correctAnswer": "Coherent",
+    "explanation": "Coherent: Logical, consistent, and clearly connected as a whole. Example: \"Good outlines help writers build a coherent argument from start to finish.\""
+  },
+  {
+    "seedKey": "seed-q-academic-vocabulary-comprehensive",
+    "wordSlug": "comprehensive",
+    "word": "Comprehensive",
+    "categorySlug": "academic-vocabulary",
+    "questionType": "meaning",
+    "difficulty": "Intermediate",
+    "questionText": "Which option best defines \"Comprehensive\"?",
+    "options": [
+      "Facts or information indicating whether a belief is true.",
+      "Based on observation, measurement, or experiment rather than pure theory.",
+      "Including all or nearly all elements or aspects of something.",
+      "Seeming reasonable, believable, or likely to be true."
+    ],
+    "correctAnswer": "Including all or nearly all elements or aspects of something.",
+    "explanation": "Comprehensive: Including all or nearly all elements or aspects of something. Example: \"The textbook offers a comprehensive overview of modern world history.\""
+  },
+  {
+    "seedKey": "seed-q-academic-vocabulary-correlate",
+    "wordSlug": "correlate",
+    "word": "Correlate",
+    "categorySlug": "academic-vocabulary",
+    "questionType": "meaning",
+    "difficulty": "Intermediate",
+    "questionText": "Which option best defines \"Correlate\"?",
+    "options": [
+      "A general idea or abstract mental model.",
+      "To refer to a book, article, or author as evidence or a source.",
+      "To have a mutual relationship or connection between two or more things.",
+      "A comparison between two things to explain an idea clearly."
+    ],
+    "correctAnswer": "To have a mutual relationship or connection between two or more things.",
+    "explanation": "Correlate: To have a mutual relationship or connection between two or more things. Example: \"Regular reading habits often correlate with stronger writing skills.\""
+  },
+  {
+    "seedKey": "seed-q-advanced-english-alacrity",
+    "wordSlug": "alacrity",
+    "word": "Alacrity",
+    "categorySlug": "advanced-english",
+    "questionType": "word",
+    "difficulty": "Advanced",
+    "questionText": "Which word or phrase matches this definition? \"Brisk and cheerful readiness to do something.\"",
+    "options": [
+      "Conundrum",
+      "Didactic",
+      "Cacophony",
+      "Alacrity"
+    ],
+    "correctAnswer": "Alacrity",
+    "explanation": "Alacrity: Brisk and cheerful readiness to do something. Example: \"She accepted the invitation to lead the seminar with alacrity.\""
+  },
+  {
+    "seedKey": "seed-q-advanced-english-ephemeral",
+    "wordSlug": "ephemeral",
+    "word": "Ephemeral",
+    "categorySlug": "advanced-english",
+    "questionType": "meaning",
+    "difficulty": "Advanced",
+    "questionText": "Which option best defines \"Ephemeral\"?",
+    "options": [
+      "Lasting for only a very short time.",
+      "Brisk and cheerful readiness to do something.",
+      "Spreading widely throughout an area or group of people.",
+      "A harsh, discordant mixture of loud sounds."
+    ],
+    "correctAnswer": "Lasting for only a very short time.",
+    "explanation": "Ephemeral: Lasting for only a very short time. Example: \"Online trends are often ephemeral, fading almost as quickly as they rise.\""
+  },
+  {
+    "seedKey": "seed-q-advanced-english-esoteric",
+    "wordSlug": "esoteric",
+    "word": "Esoteric",
+    "categorySlug": "advanced-english",
+    "questionType": "meaning",
+    "difficulty": "Advanced",
+    "questionText": "Which option best defines \"Esoteric\"?",
+    "options": [
+      "Lasting for only a very short time.",
+      "Intended for or understood by only a small group with specialized knowledge.",
+      "Having an obstinately uncooperative attitude toward authority or guidance.",
+      "Present, appearing, or found everywhere."
+    ],
+    "correctAnswer": "Intended for or understood by only a small group with specialized knowledge.",
+    "explanation": "Esoteric: Intended for or understood by only a small group with specialized knowledge. Example: \"The lecture was filled with esoteric terms that puzzled new students.\""
+  },
+  {
+    "seedKey": "seed-q-advanced-english-fastidious",
+    "wordSlug": "fastidious",
+    "word": "Fastidious",
+    "categorySlug": "advanced-english",
+    "questionType": "word",
+    "difficulty": "Advanced",
+    "questionText": "Which word or phrase matches this definition? \"Very attentive to accuracy, cleanliness, and fine details.\"",
+    "options": [
+      "Fastidious",
+      "Cacophony",
+      "Cogent",
+      "Debacle"
+    ],
+    "correctAnswer": "Fastidious",
+    "explanation": "Fastidious: Very attentive to accuracy, cleanliness, and fine details. Example: \"The editor is fastidious about punctuation and consistent formatting.\""
+  },
+  {
+    "seedKey": "seed-q-advanced-english-idiosyncratic",
+    "wordSlug": "idiosyncratic",
+    "word": "Idiosyncratic",
+    "categorySlug": "advanced-english",
+    "questionType": "meaning",
+    "difficulty": "Advanced",
+    "questionText": "Which option best defines \"Idiosyncratic\"?",
+    "options": [
+      "A sharp division or contrast between two opposite things.",
+      "Showing signs of future success or good fortune.",
+      "Using very few words; brief and to the point.",
+      "Unusual, distinctive, or peculiar to an individual."
+    ],
+    "correctAnswer": "Unusual, distinctive, or peculiar to an individual.",
+    "explanation": "Idiosyncratic: Unusual, distinctive, or peculiar to an individual. Example: \"The novelist is loved for her idiosyncratic humor and sharp observations.\""
+  },
+  {
+    "seedKey": "seed-q-advanced-english-luminous",
+    "wordSlug": "luminous",
+    "word": "Luminous",
+    "categorySlug": "advanced-english",
+    "questionType": "meaning",
+    "difficulty": "Intermediate",
+    "questionText": "Which option best defines \"Luminous\"?",
+    "options": [
+      "Full of or shedding bright, steady light; brilliantly clear.",
+      "Fundamentally different and distinct in kind.",
+      "Having sharp understanding and keen mental perception.",
+      "Spreading widely throughout an area or group of people."
+    ],
+    "correctAnswer": "Full of or shedding bright, steady light; brilliantly clear.",
+    "explanation": "Luminous: Full of or shedding bright, steady light; brilliantly clear. Example: \"The lantern cast a luminous glow across the quiet library courtyard.\""
+  },
+  {
+    "seedKey": "seed-q-idioms-and-phrases-break-the-ice",
+    "wordSlug": "break-the-ice",
+    "word": "Break the ice",
+    "categorySlug": "idioms-and-phrases",
+    "questionType": "word",
+    "difficulty": "Beginner",
+    "questionText": "Which word or phrase matches this definition? \"To ease tension and start friendly conversation.\"",
+    "options": [
+      "In hot water",
+      "Break the ice",
+      "Time flies",
+      "Weather the storm"
+    ],
+    "correctAnswer": "Break the ice",
+    "explanation": "Break the ice: To ease tension and start friendly conversation. Example: \"A quick trivia question helped break the ice at orientation.\""
+  },
+  {
+    "seedKey": "seed-q-idioms-and-phrases-bite-the-bullet",
+    "wordSlug": "bite-the-bullet",
+    "word": "Bite the bullet",
+    "categorySlug": "idioms-and-phrases",
+    "questionType": "meaning",
+    "difficulty": "Intermediate",
+    "questionText": "Which option best defines \"Bite the bullet\"?",
+    "options": [
+      "To face an unpleasant task bravely without delaying.",
+      "To avoid taking a side in a decision or debate.",
+      "To get straight to the most important point.",
+      "Happening very rarely."
+    ],
+    "correctAnswer": "To face an unpleasant task bravely without delaying.",
+    "explanation": "Bite the bullet: To face an unpleasant task bravely without delaying. Example: \"I finally bit the bullet and booked my overdue dentist visit.\""
+  },
+  {
+    "seedKey": "seed-q-idioms-and-phrases-hit-the-nail-on-the-head",
+    "wordSlug": "hit-the-nail-on-the-head",
+    "word": "Hit the nail on the head",
+    "categorySlug": "idioms-and-phrases",
+    "questionType": "meaning",
+    "difficulty": "Elementary",
+    "questionText": "Which option best defines \"Hit the nail on the head\"?",
+    "options": [
+      "To become difficult or impossible to control.",
+      "To study or work late into the night.",
+      "To view a claim with healthy skepticism rather than full belief.",
+      "To describe a problem or truth with exact accuracy."
+    ],
+    "correctAnswer": "To describe a problem or truth with exact accuracy.",
+    "explanation": "Hit the nail on the head: To describe a problem or truth with exact accuracy. Example: \"Your summary hit the nail on the head regarding the quiz bug.\""
+  },
+  {
+    "seedKey": "seed-q-idioms-and-phrases-piece-of-cake",
+    "wordSlug": "piece-of-cake",
+    "word": "Piece of cake",
+    "categorySlug": "idioms-and-phrases",
+    "questionType": "word",
+    "difficulty": "Beginner",
+    "questionText": "Which word or phrase matches this definition? \"Something very easy to complete.\"",
+    "options": [
+      "Piece of cake",
+      "Take with a grain of salt",
+      "Hit the nail on the head",
+      "Wrap your head around"
+    ],
+    "correctAnswer": "Piece of cake",
+    "explanation": "Piece of cake: Something very easy to complete. Example: \"After practicing twice, the online form was a piece of cake.\""
+  },
+  {
+    "seedKey": "seed-q-idioms-and-phrases-under-the-weather",
+    "wordSlug": "under-the-weather",
+    "word": "Under the weather",
+    "categorySlug": "idioms-and-phrases",
+    "questionType": "meaning",
+    "difficulty": "Beginner",
+    "questionText": "Which option best defines \"Under the weather\"?",
+    "options": [
+      "A single simple solution to a very complex problem.",
+      "Feeling slightly sick, tired, or unwell.",
+      "To face an unpleasant task bravely without delaying.",
+      "Time seems to pass remarkably quickly."
+    ],
+    "correctAnswer": "Feeling slightly sick, tired, or unwell.",
+    "explanation": "Under the weather: Feeling slightly sick, tired, or unwell. Example: \"I am feeling under the weather today, so I will rest at home.\""
+  },
+  {
+    "seedKey": "seed-q-idioms-and-phrases-once-in-a-blue-moon",
+    "wordSlug": "once-in-a-blue-moon",
+    "word": "Once in a blue moon",
+    "categorySlug": "idioms-and-phrases",
+    "questionType": "meaning",
+    "difficulty": "Elementary",
+    "questionText": "Which option best defines \"Once in a blue moon\"?",
+    "options": [
+      "Happening very rarely.",
+      "To tease or joke with someone playfully.",
+      "To get straight to the most important point.",
+      "To accidentally or eagerly reveal a secret."
+    ],
+    "correctAnswer": "Happening very rarely.",
+    "explanation": "Once in a blue moon: Happening very rarely. Example: \"Once in a blue moon, snow dusts our coastal town.\""
+  },
+  {
+    "seedKey": "seed-q-synonyms-and-antonyms-abbreviate",
+    "wordSlug": "abbreviate",
+    "word": "Abbreviate",
+    "categorySlug": "synonyms-and-antonyms",
+    "questionType": "word",
+    "difficulty": "Intermediate",
+    "questionText": "Which word or phrase matches this definition? \"To shorten a word, phrase, or text.\"",
+    "options": [
+      "Fierce",
+      "Durable",
+      "Accelerate",
+      "Abbreviate"
+    ],
+    "correctAnswer": "Abbreviate",
+    "explanation": "Abbreviate: To shorten a word, phrase, or text. Example: \"People often abbreviate 'January' as 'Jan.' on calendars.\""
+  },
+  {
+    "seedKey": "seed-q-synonyms-and-antonyms-accelerate",
+    "wordSlug": "accelerate",
+    "word": "Accelerate",
+    "categorySlug": "synonyms-and-antonyms",
+    "questionType": "synonym",
+    "difficulty": "Intermediate",
+    "questionText": "Which choice is closest in meaning to \"Accelerate\"?",
+    "options": [
+      "speed up",
+      "gratitude",
+      "collaborate",
+      "initial"
+    ],
+    "correctAnswer": "speed up",
+    "explanation": "Accelerate: To increase speed or cause something to happen sooner. Example: \"Daily flashcards accelerate vocabulary recognition remarkably.\""
+  },
+  {
+    "seedKey": "seed-q-synonyms-and-antonyms-accumulate",
+    "wordSlug": "accumulate",
+    "word": "Accumulate",
+    "categorySlug": "synonyms-and-antonyms",
+    "questionType": "meaning",
+    "difficulty": "Intermediate",
+    "questionText": "Which option best defines \"Accumulate\"?",
+    "options": [
+      "To shorten a word, phrase, or text.",
+      "To gather or build up gradually over time.",
+      "To increase volume, strength, or impact.",
+      "To make or become smaller, weaker, or less important."
+    ],
+    "correctAnswer": "To gather or build up gradually over time.",
+    "explanation": "Accumulate: To gather or build up gradually over time. Example: \"Notes accumulate quickly if you skip organizing weekly.\""
+  },
+  {
+    "seedKey": "seed-q-synonyms-and-antonyms-amplify",
+    "wordSlug": "amplify",
+    "word": "Amplify",
+    "categorySlug": "synonyms-and-antonyms",
+    "questionType": "word",
+    "difficulty": "Intermediate",
+    "questionText": "Which word or phrase matches this definition? \"To increase volume, strength, or impact.\"",
+    "options": [
+      "Amplify",
+      "Ancient",
+      "Barren",
+      "Rapid"
+    ],
+    "correctAnswer": "Amplify",
+    "explanation": "Amplify: To increase volume, strength, or impact. Example: \"Good microphones amplify quiet voices evenly across the hall.\""
+  },
+  {
+    "seedKey": "seed-q-synonyms-and-antonyms-ancient",
+    "wordSlug": "ancient",
+    "word": "Ancient",
+    "categorySlug": "synonyms-and-antonyms",
+    "questionType": "synonym",
+    "difficulty": "Beginner",
+    "questionText": "Which choice is closest in meaning to \"Ancient\"?",
+    "options": [
+      "lucid",
+      "skeptical",
+      "comprehensive",
+      "antique"
+    ],
+    "correctAnswer": "antique",
+    "explanation": "Ancient: Belonging to the very distant past; very old. Example: \"Tourists walked carefully around the ancient stone amphitheater.\""
+  },
+  {
+    "seedKey": "seed-q-synonyms-and-antonyms-ascend",
+    "wordSlug": "ascend",
+    "word": "Ascend",
+    "categorySlug": "synonyms-and-antonyms",
+    "questionType": "meaning",
+    "difficulty": "Intermediate",
+    "questionText": "Which option best defines \"Ascend\"?",
+    "options": [
+      "Very high in height, ambition, or noble ideals.",
+      "To increase volume, strength, or impact.",
+      "To go up, rise, or climb higher.",
+      "Rich and able to produce abundant growth or ideas."
+    ],
+    "correctAnswer": "To go up, rise, or climb higher.",
+    "explanation": "Ascend: To go up, rise, or climb higher. Example: \"Hikers watched the morning mist ascend above the pine valley.\""
+  },
+  {
+    "seedKey": "seed-q-commonly-confused-words-accept",
+    "wordSlug": "accept",
+    "word": "Accept",
+    "categorySlug": "commonly-confused-words",
+    "questionType": "word",
+    "difficulty": "Elementary",
+    "questionText": "Which word or phrase matches this definition? \"To receive willingly, agree to, or approve something offered.\"",
+    "options": [
+      "Principal",
+      "Council",
+      "Accept",
+      "Allusion"
+    ],
+    "correctAnswer": "Accept",
+    "explanation": "Accept: To receive willingly, agree to, or approve something offered. Example: \"I am delighted to accept your invitation to the book club meeting.\""
+  },
+  {
+    "seedKey": "seed-q-commonly-confused-words-except",
+    "wordSlug": "except",
+    "word": "Except",
+    "categorySlug": "commonly-confused-words",
+    "questionType": "meaning",
+    "difficulty": "Elementary",
+    "questionText": "Which option best defines \"Except\"?",
+    "options": [
+      "To deduce or conclude something from evidence rather than direct statements.",
+      "An advisory or governing group of elected members.",
+      "Not including; other than or apart from.",
+      "A result, outcome, or consequence produced by a cause."
+    ],
+    "correctAnswer": "Not including; other than or apart from.",
+    "explanation": "Except: Not including; other than or apart from. Example: \"Every student submitted the assignment except those who were traveling.\""
+  },
+  {
+    "seedKey": "seed-q-commonly-confused-words-affect",
+    "wordSlug": "affect",
+    "word": "Affect",
+    "categorySlug": "commonly-confused-words",
+    "questionType": "meaning",
+    "difficulty": "Elementary",
+    "questionText": "Which option best defines \"Affect\"?",
+    "options": [
+      "Not including; other than or apart from.",
+      "A raised table or structure used in religious ceremonies.",
+      "To leave one's own country to settle permanently elsewhere.",
+      "To influence or produce a change in someone or something."
+    ],
+    "correctAnswer": "To influence or produce a change in someone or something.",
+    "explanation": "Affect: To influence or produce a change in someone or something. Example: \"Lack of sleep can negatively affect focus during morning classes.\""
+  },
+  {
+    "seedKey": "seed-q-commonly-confused-words-effect",
+    "wordSlug": "effect",
+    "word": "Effect",
+    "categorySlug": "commonly-confused-words",
+    "questionType": "word",
+    "difficulty": "Elementary",
+    "questionText": "Which word or phrase matches this definition? \"A result, outcome, or consequence produced by a cause.\"",
+    "options": [
+      "Disinterested",
+      "Infer",
+      "Effect",
+      "Compliment"
+    ],
+    "correctAnswer": "Effect",
+    "explanation": "Effect: A result, outcome, or consequence produced by a cause. Example: \"Daily vocabulary practice has a noticeable effect on writing confidence.\""
+  },
+  {
+    "seedKey": "seed-q-commonly-confused-words-allusion",
+    "wordSlug": "allusion",
+    "word": "Allusion",
+    "categorySlug": "commonly-confused-words",
+    "questionType": "meaning",
+    "difficulty": "Advanced",
+    "questionText": "Which option best defines \"Allusion\"?",
+    "options": [
+      "The sweet course served at the end of a meal.",
+      "A dry, barren region receiving very little rainfall.",
+      "An indirect or passing reference to a person, event, or literary work.",
+      "The head of a school or college; also means main or most important."
+    ],
+    "correctAnswer": "An indirect or passing reference to a person, event, or literary work.",
+    "explanation": "Allusion: An indirect or passing reference to a person, event, or literary work. Example: \"The speech contained a clever allusion to a famous Shakespeare sonnet.\""
+  },
+  {
+    "seedKey": "seed-q-commonly-confused-words-illusion",
+    "wordSlug": "illusion",
+    "word": "Illusion",
+    "categorySlug": "commonly-confused-words",
+    "questionType": "meaning",
+    "difficulty": "Intermediate",
+    "questionText": "Which option best defines \"Illusion\"?",
+    "options": [
+      "A deceptive appearance or false impression of reality.",
+      "A dry, barren region receiving very little rainfall.",
+      "To inhale and exhale air smoothly.",
+      "To receive willingly, agree to, or approve something offered."
+    ],
+    "correctAnswer": "A deceptive appearance or false impression of reality.",
+    "explanation": "Illusion: A deceptive appearance or false impression of reality. Example: \"Mirrors along the narrow wall created the illusion of a much larger room.\""
+  },
+  {
+    "seedKey": "seed-q-communication-and-conversation-articulate",
+    "wordSlug": "articulate",
+    "word": "Articulate",
+    "categorySlug": "communication-and-conversation",
+    "questionType": "word",
+    "difficulty": "Intermediate",
+    "questionText": "Which word or phrase matches this definition? \"Having the ability to speak or write fluently, clearly, and coherently.\"",
+    "options": [
+      "Chatter",
+      "Impromptu",
+      "Interrupt",
+      "Articulate"
+    ],
+    "correctAnswer": "Articulate",
+    "explanation": "Articulate: Having the ability to speak or write fluently, clearly, and coherently. Example: \"The keynote speaker was articulate and kept the entire auditorium engaged.\""
+  },
+  {
+    "seedKey": "seed-q-communication-and-conversation-assertive",
+    "wordSlug": "assertive",
+    "word": "Assertive",
+    "categorySlug": "communication-and-conversation",
+    "questionType": "meaning",
+    "difficulty": "Intermediate",
+    "questionText": "Which option best defines \"Assertive\"?",
+    "options": [
+      "Expressing opinions and boundaries confidently while remaining respectful.",
+      "To speak quietly and unclearly with lips barely moving.",
+      "To say something again for emphasis or added clarity.",
+      "Giving a lot of information clearly using only a few words."
+    ],
+    "correctAnswer": "Expressing opinions and boundaries confidently while remaining respectful.",
+    "explanation": "Assertive: Expressing opinions and boundaries confidently while remaining respectful. Example: \"Being assertive allows you to share ideas clearly during group discussions.\""
+  },
+  {
+    "seedKey": "seed-q-communication-and-conversation-brevity",
+    "wordSlug": "brevity",
+    "word": "Brevity",
+    "categorySlug": "communication-and-conversation",
+    "questionType": "meaning",
+    "difficulty": "Intermediate",
+    "questionText": "Which option best defines \"Brevity\"?",
+    "options": [
+      "To express someone else's meaning using your own words for clarity.",
+      "Concise and exact use of words in writing or speech.",
+      "To communicate or make an idea, feeling, or message known.",
+      "To make the exact spoken sound of a word or letter."
+    ],
+    "correctAnswer": "Concise and exact use of words in writing or speech.",
+    "explanation": "Brevity: Concise and exact use of words in writing or speech. Example: \"Good headlines rely on brevity to capture attention in just a few words.\""
+  },
+  {
+    "seedKey": "seed-q-communication-and-conversation-clarify",
+    "wordSlug": "clarify",
+    "word": "Clarify",
+    "categorySlug": "communication-and-conversation",
+    "questionType": "word",
+    "difficulty": "Elementary",
+    "questionText": "Which word or phrase matches this definition? \"To make a statement or situation clearer and easier to understand.\"",
+    "options": [
+      "Clarify",
+      "Persuasive",
+      "Greeting",
+      "Brevity"
+    ],
+    "correctAnswer": "Clarify",
+    "explanation": "Clarify: To make a statement or situation clearer and easier to understand. Example: \"Could you clarify the difference between the two essay prompts?\""
+  },
+  {
+    "seedKey": "seed-q-communication-and-conversation-concise",
+    "wordSlug": "concise",
+    "word": "Concise",
+    "categorySlug": "communication-and-conversation",
+    "questionType": "meaning",
+    "difficulty": "Elementary",
+    "questionText": "Which option best defines \"Concise\"?",
+    "options": [
+      "To communicate or make an idea, feeling, or message known.",
+      "Playful, friendly teasing and lighthearted joking.",
+      "Briefly and clearly expressed with no wasted words.",
+      "Giving a lot of information clearly using only a few words."
+    ],
+    "correctAnswer": "Giving a lot of information clearly using only a few words.",
+    "explanation": "Concise: Giving a lot of information clearly using only a few words. Example: \"Write a concise summary that captures the main idea in three sentences.\""
+  },
+  {
+    "seedKey": "seed-q-communication-and-conversation-convey",
+    "wordSlug": "convey",
+    "word": "Convey",
+    "categorySlug": "communication-and-conversation",
+    "questionType": "meaning",
+    "difficulty": "Elementary",
+    "questionText": "Which option best defines \"Convey\"?",
+    "options": [
+      "To communicate or make an idea, feeling, or message known.",
+      "Expressing opinions and boundaries confidently while remaining respectful.",
+      "A short spoken comment or brief written observation.",
+      "To say something again for emphasis or added clarity."
+    ],
+    "correctAnswer": "To communicate or make an idea, feeling, or message known.",
+    "explanation": "Convey: To communicate or make an idea, feeling, or message known. Example: \"A warm smile can convey kindness before a single word is spoken.\""
+  },
+  {
+    "seedKey": "seed-q-emotions-and-personality-altruistic",
+    "wordSlug": "altruistic",
+    "word": "Altruistic",
+    "categorySlug": "emotions-and-personality",
+    "questionType": "word",
+    "difficulty": "Advanced",
+    "questionText": "Which word or phrase matches this definition? \"Showing selfless concern for the well-being of other people.\"",
+    "options": [
+      "Nostalgic",
+      "Altruistic",
+      "Compassionate",
+      "Empathetic"
+    ],
+    "correctAnswer": "Altruistic",
+    "explanation": "Altruistic: Showing selfless concern for the well-being of other people. Example: \"Her altruistic decision to tutor younger students inspired the whole class.\""
+  },
+  {
+    "seedKey": "seed-q-emotions-and-personality-amiable",
+    "wordSlug": "amiable",
+    "word": "Amiable",
+    "categorySlug": "emotions-and-personality",
+    "questionType": "meaning",
+    "difficulty": "Intermediate",
+    "questionText": "Which option best defines \"Amiable\"?",
+    "options": [
+      "Having or displaying a friendly, pleasant, and agreeable manner.",
+      "Feeling or showing sympathy and concern for others' suffering.",
+      "Composed, graceful, and self-assured under attention.",
+      "Acting carelessly without worrying about danger or harm."
+    ],
+    "correctAnswer": "Having or displaying a friendly, pleasant, and agreeable manner.",
+    "explanation": "Amiable: Having or displaying a friendly, pleasant, and agreeable manner. Example: \"The amiable librarian greeted every visitor with a welcoming smile.\""
+  },
+  {
+    "seedKey": "seed-q-emotions-and-personality-apathetic",
+    "wordSlug": "apathetic",
+    "word": "Apathetic",
+    "categorySlug": "emotions-and-personality",
+    "questionType": "meaning",
+    "difficulty": "Intermediate",
+    "questionText": "Which option best defines \"Apathetic\"?",
+    "options": [
+      "Thoughtful and inclined to examine one's own thoughts and feelings.",
+      "Acting carelessly without worrying about danger or harm.",
+      "Feeling worried, nervous, or uneasy about something uncertain.",
+      "Showing or feeling little or no interest, enthusiasm, or concern."
+    ],
+    "correctAnswer": "Showing or feeling little or no interest, enthusiasm, or concern.",
+    "explanation": "Apathetic: Showing or feeling little or no interest, enthusiasm, or concern. Example: \"Clear real-world examples help motivate apathetic listeners during lectures.\""
+  },
+  {
+    "seedKey": "seed-q-emotions-and-personality-compassionate",
+    "wordSlug": "compassionate",
+    "word": "Compassionate",
+    "categorySlug": "emotions-and-personality",
+    "questionType": "word",
+    "difficulty": "Elementary",
+    "questionText": "Which word or phrase matches this definition? \"Feeling or showing sympathy and concern for others' suffering.\"",
+    "options": [
+      "Compassionate",
+      "Conscientious",
+      "Optimistic",
+      "Composed"
+    ],
+    "correctAnswer": "Compassionate",
+    "explanation": "Compassionate: Feeling or showing sympathy and concern for others' suffering. Example: \"A compassionate teacher notices when a quiet student needs extra encouragement.\""
+  },
+  {
+    "seedKey": "seed-q-emotions-and-personality-composed",
+    "wordSlug": "composed",
+    "word": "Composed",
+    "categorySlug": "emotions-and-personality",
+    "questionType": "meaning",
+    "difficulty": "Intermediate",
+    "questionText": "Which option best defines \"Composed\"?",
+    "options": [
+      "Brave enough to act despite fear or difficulty.",
+      "Calm, balanced, and in full control of one's feelings.",
+      "Feeling worried, nervous, or uneasy about something uncertain.",
+      "Wishing to do one's work or duty well and thoroughly."
+    ],
+    "correctAnswer": "Calm, balanced, and in full control of one's feelings.",
+    "explanation": "Composed: Calm, balanced, and in full control of one's feelings. Example: \"Despite the sudden question, Rohan stayed composed and answered clearly.\""
+  },
+  {
+    "seedKey": "seed-q-emotions-and-personality-conscientious",
+    "wordSlug": "conscientious",
+    "word": "Conscientious",
+    "categorySlug": "emotions-and-personality",
+    "questionType": "meaning",
+    "difficulty": "Advanced",
+    "questionText": "Which option best defines \"Conscientious\"?",
+    "options": [
+      "Wishing to do one's work or duty well and thoroughly.",
+      "Acting suddenly without pausing to plan or think.",
+      "Feeling worried, nervous, or uneasy about something uncertain.",
+      "Having an exaggerated sense of one's own importance."
+    ],
+    "correctAnswer": "Wishing to do one's work or duty well and thoroughly.",
+    "explanation": "Conscientious: Wishing to do one's work or duty well and thoroughly. Example: \"As a conscientious teammate, she always double-checks her work before sharing.\""
+  },
+  {
+    "seedKey": "seed-q-professional-english-accountable",
+    "wordSlug": "accountable",
+    "word": "Accountable",
+    "categorySlug": "professional-english",
+    "questionType": "word",
+    "difficulty": "Intermediate",
+    "questionText": "Which word or phrase matches this definition? \"Responsible for one's actions and expected to explain or justify them.\"",
+    "options": [
+      "Governance",
+      "Initiative",
+      "Agile",
+      "Accountable"
+    ],
+    "correctAnswer": "Accountable",
+    "explanation": "Accountable: Responsible for one's actions and expected to explain or justify them. Example: \"Each member remained accountable for completing their section before Friday.\""
+  },
+  {
+    "seedKey": "seed-q-professional-english-agile",
+    "wordSlug": "agile",
+    "word": "Agile",
+    "categorySlug": "professional-english",
+    "questionType": "meaning",
+    "difficulty": "Elementary",
+    "questionText": "Which option best defines \"Agile\"?",
+    "options": [
+      "A general agreement reached by a group of people.",
+      "A concrete, finished item promised in a project.",
+      "Able to move, think, or adapt quickly and easily.",
+      "The ability to assess and begin tasks independently without being told."
+    ],
+    "correctAnswer": "Able to move, think, or adapt quickly and easily.",
+    "explanation": "Agile: Able to move, think, or adapt quickly and easily. Example: \"An agile team can respond to customer feedback without delaying the launch.\""
+  },
+  {
+    "seedKey": "seed-q-professional-english-benchmark",
+    "wordSlug": "benchmark",
+    "word": "Benchmark",
+    "categorySlug": "professional-english",
+    "questionType": "meaning",
+    "difficulty": "Intermediate",
+    "questionText": "Which option best defines \"Benchmark\"?",
+    "options": [
+      "A structured review looking back to learn from past work.",
+      "An important marker showing major progress in a project.",
+      "A standard or point of reference against which things may be compared.",
+      "To make something less severe, serious, or painful."
+    ],
+    "correctAnswer": "A standard or point of reference against which things may be compared.",
+    "explanation": "Benchmark: A standard or point of reference against which things may be compared. Example: \"Last quarter's scores became the benchmark for measuring team growth.\""
+  },
+  {
+    "seedKey": "seed-q-professional-english-collaborate",
+    "wordSlug": "collaborate",
+    "word": "Collaborate",
+    "categorySlug": "professional-english",
+    "questionType": "word",
+    "difficulty": "Elementary",
+    "questionText": "Which word or phrase matches this definition? \"To work jointly with others on an activity or project.\"",
+    "options": [
+      "Proposal",
+      "Agile",
+      "Collaborate",
+      "Transparent"
+    ],
+    "correctAnswer": "Collaborate",
+    "explanation": "Collaborate: To work jointly with others on an activity or project. Example: \"Designers and developers collaborate closely to craft smooth user flows.\""
+  },
+  {
+    "seedKey": "seed-q-professional-english-consensus",
+    "wordSlug": "consensus",
+    "word": "Consensus",
+    "categorySlug": "professional-english",
+    "questionType": "meaning",
+    "difficulty": "Intermediate",
+    "questionText": "Which option best defines \"Consensus\"?",
+    "options": [
+      "A standard or point of reference against which things may be compared.",
+      "To bring people, goals, or plans into agreement.",
+      "Available time, energy, or capacity to take on work.",
+      "A general agreement reached by a group of people."
+    ],
+    "correctAnswer": "A general agreement reached by a group of people.",
+    "explanation": "Consensus: A general agreement reached by a group of people. Example: \"After a thoughtful meeting, the committee reached a consensus on the budget.\""
+  },
+  {
+    "seedKey": "seed-q-professional-english-delegate",
+    "wordSlug": "delegate",
+    "word": "Delegate",
+    "categorySlug": "professional-english",
+    "questionType": "meaning",
+    "difficulty": "Intermediate",
+    "questionText": "Which option best defines \"Delegate\"?",
+    "options": [
+      "An important marker showing major progress in a project.",
+      "To use something already available to maximum advantage.",
+      "To entrust a task or responsibility to another person.",
+      "The ability to assess and begin tasks independently without being told."
+    ],
+    "correctAnswer": "To entrust a task or responsibility to another person.",
+    "explanation": "Delegate: To entrust a task or responsibility to another person. Example: \"She learned to delegate research tasks instead of doing everything alone.\""
+  }
+]

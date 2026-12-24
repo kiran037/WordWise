@@ -8,6 +8,16 @@ Thumbs.db
 ehthumbs.db
 Desktop.ini
 
+# Dependencies & Build Artifacts (Next.js & Node API)
+node_modules/
+.next/
+dist/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
 # Editor & IDE Directories
 .vscode/
 .idea/
@@ -21,6 +31,12 @@ Desktop.ini
 *.bak
 .cache/
 
-# Environment / Secrets (safety net)
+# Environment / Secrets (NEVER commit real credentials)
 .env
 .env.*
+!.env.example
+!.env.template
+
+# Supabase Local Temp State
+supabase/.branches
+supabase/.temp
