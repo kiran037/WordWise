@@ -627,8 +627,8 @@ export function AiChatClient({
                   className={cn(
                     "rounded-2xl px-4 py-3 text-sm leading-relaxed",
                     m.role === "user"
-                      ? "max-w-[82%] whitespace-pre-wrap bg-primary text-primary-foreground"
-                      : "w-full max-w-[92%] border bg-surface text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:shadow-none sm:max-w-[86%]"
+                      ? "max-w-[82%] whitespace-pre-wrap bg-foreground text-background shadow-[var(--shadow-card)]"
+                      : "w-full max-w-[92%] border bg-surface/65 text-foreground sm:max-w-[86%]"
                   )}
                 >
                   {m.role === "assistant" ? (

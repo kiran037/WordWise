@@ -139,10 +139,10 @@ export function AdminShell({
           <Link href="/admin" className="flex items-center gap-2.5">
             <Image src="/logo.svg" alt="WordWise logo" width={28} height={28} className="rounded-lg" />
             <div className="leading-none">
-              <span className="block text-[14px] font-semibold tracking-[-0.02em]">
-                {SITE_CONFIG.name} Admin
+              <span className="font-display block text-lg tracking-[-0.02em]">
+                {SITE_CONFIG.name}
               </span>
-              <span className="mt-0.5 block text-[10px] font-semibold text-primary">
+              <span className="block text-[10px] font-semibold uppercase tracking-[0.08em] text-primary">
                 {isSuperAdmin ? "Super Admin" : "Administrator"}
               </span>
             </div>

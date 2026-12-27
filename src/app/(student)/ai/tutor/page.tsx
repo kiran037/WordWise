@@ -36,8 +36,13 @@ export default async function AiTutorPage({
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-extrabold tracking-tight">AI English Tutor</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
+          AI Atelier
+        </p>
+        <h1 className="font-display mt-1 text-4xl leading-none text-foreground sm:text-5xl">
+          AI English Tutor
+        </h1>
+        <p className="mt-2 text-sm text-muted-foreground">
           Private, persistent conversations tailored to your English proficiency level.
         </p>
       </div>

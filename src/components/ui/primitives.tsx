@@ -5,7 +5,7 @@ export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
   return (
     <div
       className={cn(
-        "rounded-2xl border border-border bg-card text-card-foreground shadow-[0_1px_3px_rgba(0,0,0,0.03)] transition-shadow duration-200 dark:shadow-none",
+        "rounded-2xl border border-border bg-card text-card-foreground shadow-[var(--shadow-card)] transition-all duration-200",
         className
       )}
       {...props}
@@ -18,7 +18,7 @@ export function CardHeader({ className, ...props }: React.HTMLAttributes<HTMLDiv
 }
 
 export function CardTitle({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
-  return <h3 className={cn("text-base font-bold tracking-tight", className)} {...props} />;
+  return <h3 className={cn("text-[15px] font-semibold tracking-[-0.015em]", className)} {...props} />;
 }
 
 export function CardDescription({
@@ -37,24 +37,25 @@ export function Badge({
   className,
   ...props
 }: React.HTMLAttributes<HTMLSpanElement> & {
-  variant?: "neutral" | "primary" | "success" | "warning" | "danger" | "violet";
+  variant?: "neutral" | "primary" | "success" | "warning" | "danger" | "violet" | "ember";
 }) {
   const styles: Record<string, string> = {
     neutral: "border-transparent bg-muted text-muted-foreground",
     primary: "border-transparent bg-secondary text-secondary-foreground",
+    ember: "border-transparent bg-ember-soft text-ember",
     success:
-      "border-transparent bg-emerald-500/12 text-emerald-700 dark:bg-emerald-500/18 dark:text-emerald-300",
+      "border-transparent bg-emerald-500/12 text-emerald-800 dark:bg-emerald-500/18 dark:text-emerald-300",
     warning:
-      "border-transparent bg-amber-500/14 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300",
+      "border-transparent bg-amber-500/15 text-amber-900 dark:bg-amber-500/20 dark:text-amber-300",
     danger:
-      "border-transparent bg-red-500/12 text-red-700 dark:bg-red-500/18 dark:text-red-300",
+      "border-transparent bg-red-500/12 text-red-800 dark:bg-red-500/18 dark:text-red-300",
     violet:
-      "border-transparent bg-sky-500/12 text-sky-800 dark:bg-sky-500/20 dark:text-sky-300"
+      "border-transparent bg-indigo-500/11 text-indigo-800 dark:bg-indigo-500/20 dark:text-indigo-300"
   };
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[11px] font-semibold",
+        "inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.01em]",
         styles[variant],
         className
       )}
@@ -67,7 +68,7 @@ export function Input({ className, ...props }: React.InputHTMLAttributes<HTMLInp
   return (
     <input
       className={cn(
-        "flex h-10 w-full rounded-xl border border-input bg-surface px-3.5 py-2 text-sm text-foreground transition-all placeholder:text-muted-foreground/80 focus-visible:border-primary focus-visible:bg-card focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-primary/15 disabled:cursor-not-allowed disabled:opacity-50",
+        "flex h-10 w-full rounded-xl border border-input bg-card px-3.5 py-2 text-sm text-foreground transition-all placeholder:text-muted-foreground/75 focus-visible:border-primary focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-primary/15 disabled:cursor-not-allowed disabled:opacity-50",
         className
       )}
       {...props}
@@ -82,7 +83,7 @@ export function Textarea({
   return (
     <textarea
       className={cn(
-        "flex min-h-24 w-full rounded-lg border border-input bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
+        "flex min-h-24 w-full rounded-xl border border-input bg-card px-3.5 py-2.5 text-sm text-foreground transition-all placeholder:text-muted-foreground/75 focus-visible:border-primary focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-primary/15 disabled:cursor-not-allowed disabled:opacity-50",
         className
       )}
       {...props}
@@ -94,7 +95,7 @@ export function Select({ className, ...props }: React.SelectHTMLAttributes<HTMLS
   return (
     <select
       className={cn(
-        "flex h-10 w-full rounded-lg border border-input bg-card px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
+        "flex h-10 w-full rounded-xl border border-input bg-card px-3 py-2 text-sm text-foreground transition-all focus-visible:border-primary focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-primary/15 disabled:cursor-not-allowed disabled:opacity-50",
         className
       )}
       {...props}
@@ -109,16 +110,18 @@ export function Label({ className, ...props }: React.LabelHTMLAttributes<HTMLLab
 export function ProgressBar({
   value,
   colorClass = "bg-primary",
-  label
+  label,
+  className
 }: {
   value: number;
   colorClass?: string;
   label?: string;
+  className?: string;
 }) {
   const clamped = Math.max(0, Math.min(100, Math.round(value)));
   return (
     <div
-      className="h-2 w-full overflow-hidden rounded-full bg-muted"
+      className={cn("h-2 w-full overflow-hidden rounded-full bg-muted", className)}
       role="progressbar"
       aria-valuenow={clamped}
       aria-valuemin={0}
@@ -126,7 +129,7 @@ export function ProgressBar({
       aria-label={label ?? "Progress"}
     >
       <div
-        className={cn("h-full rounded-full transition-all duration-300", colorClass)}
+        className={cn("h-full rounded-full transition-all duration-500 ease-out", colorClass)}
         style={{ width: `${clamped}%` }}
       />
     </div>
@@ -145,11 +148,11 @@ export function EmptyState({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-input bg-card px-6 py-12 text-center">
-      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-primary">
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-input bg-surface/50 px-6 py-12 text-center">
+      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-card text-primary shadow-[var(--shadow-card)]">
         {icon}
       </div>
-      <h3 className="text-base font-bold">{title}</h3>
+      <h3 className="text-base font-semibold tracking-[-0.01em]">{title}</h3>
       <p className="mt-1 max-w-md text-sm text-muted-foreground">{description}</p>
       {action ? <div className="mt-5">{action}</div> : null}
     </div>
@@ -159,8 +162,14 @@ export function EmptyState({
 export function difficultyBadgeVariant(
   difficulty: string
 ): "success" | "warning" | "danger" | "neutral" {
-  if (difficulty === "Easy") return "success";
-  if (difficulty === "Medium") return "warning";
-  if (difficulty === "Hard") return "danger";
+  if (difficulty === "Easy" || difficulty === "Beginner" || difficulty === "Elementary") {
+    return "success";
+  }
+  if (difficulty === "Medium" || difficulty === "Intermediate") {
+    return "warning";
+  }
+  if (difficulty === "Hard" || difficulty === "Upper Intermediate" || difficulty === "Advanced") {
+    return "danger";
+  }
   return "neutral";
 }

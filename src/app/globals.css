@@ -3,9 +3,10 @@
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
 /* ==========================================================================
-   WordWise — Refined Apple-Inspired Design System
-   Calm neutral surfaces, crisp hairline dividers, intentional light/dark
-   palettes, native SF/Inter typography, and restrained cobalt accents.
+   WordWise — "Warm Editorial Atelier" Design System
+   Light: Warm alabaster parchment, obsidian ink, electric cobalt & ember.
+   Dark:  Midnight obsidian, warm ivory ink, luminous cobalt & ember.
+   Typography: Instrument Serif (display & vocabulary) + Inter (UI precision).
    ========================================================================== */
 
 @theme inline {
@@ -22,59 +23,79 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-ember: var(--ember);
+  --color-ember-foreground: var(--ember-foreground);
+  --color-ember-soft: var(--ember-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
   --color-destructive: var(--destructive);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --font-sans:
-    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
-    var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    var(--font-inter), -apple-system, BlinkMacSystemFont, "SF Pro Text", ui-sans-serif, system-ui,
+    sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, Cambria, "Times New Roman", serif;
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
   --radius-lg: 1rem;
-  --radius-xl: 1.25rem;
+  --radius-xl: 1.375rem;
 }
 
 :root {
-  --background: #f5f5f7;
-  --foreground: #1d1d1f;
-  --card: #ffffff;
-  --card-foreground: #1d1d1f;
-  --surface: #fbfbfd;
-  --primary: #0066cc;
+  --background: #f6f3ec;
+  --foreground: #141210;
+  --card: #fffdf9;
+  --card-foreground: #141210;
+  --surface: #efeae0;
+  --primary: #1b4dff;
   --primary-foreground: #ffffff;
-  --secondary: rgba(0, 102, 204, 0.08);
-  --secondary-foreground: #004e9e;
-  --muted: #f0f0f3;
-  --muted-foreground: #5c5c63;
-  --accent: #0066cc;
+  --secondary: rgba(27, 77, 255, 0.085);
+  --secondary-foreground: #1339c7;
+  --muted: #ece7dc;
+  --muted-foreground: #5c564c;
+  --accent: #1b4dff;
   --accent-foreground: #ffffff;
-  --destructive: #c9342e;
-  --border: rgba(0, 0, 0, 0.08);
-  --input: rgba(0, 0, 0, 0.14);
-  --ring: #0066cc;
+  --ember: #d94e1f;
+  --ember-foreground: #ffffff;
+  --ember-soft: rgba(217, 78, 31, 0.11);
+  --success: #0a7e5c;
+  --success-soft: rgba(10, 126, 92, 0.1);
+  --destructive: #c42b2b;
+  --border: rgba(20, 18, 16, 0.09);
+  --input: rgba(20, 18, 16, 0.16);
+  --ring: #1b4dff;
+  --shadow-card: 0 1px 2px rgba(20, 18, 16, 0.04), 0 8px 24px -16px rgba(20, 18, 16, 0.12);
+  --shadow-elevated: 0 24px 60px -24px rgba(20, 18, 16, 0.22), 0 2px 6px rgba(20, 18, 16, 0.05);
   color-scheme: light;
 }
 
 .dark,
 [data-theme="dark"] {
-  --background: #0a0a0c;
-  --foreground: #f5f5f7;
-  --card: #161619;
-  --card-foreground: #f5f5f7;
-  --surface: #1c1c20;
-  --primary: #409cff;
-  --primary-foreground: #0a0a0c;
-  --secondary: rgba(64, 156, 255, 0.14);
-  --secondary-foreground: #8bc3ff;
-  --muted: #202025;
-  --muted-foreground: #9a9aa2;
-  --accent: #409cff;
-  --accent-foreground: #0a0a0c;
-  --destructive: #ff6961;
-  --border: rgba(255, 255, 255, 0.10);
-  --input: rgba(255, 255, 255, 0.18);
-  --ring: #409cff;
+  --background: #0b0b0e;
+  --foreground: #f3efe6;
+  --card: #131318;
+  --card-foreground: #f3efe6;
+  --surface: #1b1b22;
+  --primary: #6688ff;
+  --primary-foreground: #0b0b0e;
+  --secondary: rgba(102, 136, 255, 0.14);
+  --secondary-foreground: #a5baff;
+  --muted: #1e1e26;
+  --muted-foreground: #9e9990;
+  --accent: #6688ff;
+  --accent-foreground: #0b0b0e;
+  --ember: #ff7a48;
+  --ember-foreground: #0b0b0e;
+  --ember-soft: rgba(255, 122, 72, 0.16);
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.14);
+  --destructive: #ff6b6b;
+  --border: rgba(243, 239, 230, 0.1);
+  --input: rgba(243, 239, 230, 0.17);
+  --ring: #6688ff;
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+  --shadow-elevated: 0 28px 70px -24px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.06);
   color-scheme: dark;
 }
 
@@ -86,6 +107,7 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
   }
   body {
     @apply bg-background text-foreground;
@@ -101,12 +123,44 @@
   }
 }
 
+/* Subtle architectural editorial dot-grid background for focal canvases */
+.atelier-grid {
+  background-image: radial-gradient(rgba(20, 18, 16, 0.085) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.dark .atelier-grid,
+[data-theme="dark"] .atelier-grid {
+  background-image: radial-gradient(rgba(243, 239, 230, 0.065) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* True GPU-accelerated CSS 3D helpers */
+.perspective-1200 {
+  perspective: 1200px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Soft editorial serif styling for featured vocabulary */
+.font-display {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  letter-spacing: -0.025em;
+}
+
 /* Smooth safe-area bottom spacing on iOS notched devices */
 .pb-safe {
   padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
 }
 
-/* Subtle refined scrollbars */
+/* Refined thin scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -115,9 +169,15 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(120, 120, 128, 0.24);
+  background: rgba(92, 86, 76, 0.22);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(120, 120, 128, 0.4);
+  background: rgba(92, 86, 76, 0.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

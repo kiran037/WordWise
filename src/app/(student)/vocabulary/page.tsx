@@ -87,8 +87,13 @@ export default async function VocabularyPage({
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight">Vocabulary Library</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
+            Curated Collection
+          </p>
+          <h1 className="font-display mt-1 text-4xl leading-none text-foreground sm:text-5xl">
+            Vocabulary Library
+          </h1>
+          <p className="mt-2 text-sm text-muted-foreground">
             Showing {items.length} of {total} published vocabulary words.
           </p>
         </div>
@@ -185,7 +190,7 @@ export default async function VocabularyPage({
               <div className="min-w-0">
                 <Link
                   href={`/vocabulary/${w.slug ?? w.word.toLowerCase()}`}
-                  className="text-base font-bold hover:text-primary"
+                  className="font-display text-2xl leading-none text-foreground transition-colors hover:text-primary"
                 >
                   {w.word}
                 </Link>
@@ -206,17 +211,22 @@ export default async function VocabularyPage({
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((w) => (
-            <Card key={w.id} className="flex flex-col justify-between gap-3 p-5">
+            <Card
+              key={w.id}
+              className="group flex flex-col justify-between gap-3 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/35"
+            >
               <div>
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <Link
                       href={`/vocabulary/${w.slug ?? w.word.toLowerCase()}`}
-                      className="text-lg font-bold tracking-tight hover:text-primary"
+                      className="font-display text-3xl leading-none text-foreground transition-colors group-hover:text-primary"
                     >
                       {w.word}
                     </Link>
-                    <p className="text-xs font-semibold text-primary">{w.part_of_speech}</p>
+                    <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-primary">
+                      {w.part_of_speech}
+                    </p>
                   </div>
                   <div className="flex items-center gap-1">
                     <LearnToggleButton wordId={w.id} initialLearned={w.isLearned} compact />

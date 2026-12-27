@@ -2,9 +2,11 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Loader2, Play, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge, Card, Label, ProgressBar, Select } from "@/components/ui/primitives";
+import { CALM_EASE } from "@/components/shared/motion";
 import { createQuizAction, submitQuizAnswerAction } from "@/app/actions/student";
 import { cn } from "@/lib/utils";
 import type { PublicQuizQuestion, QuestionType, QuizDifficulty, VocabularyCategoryRow } from "@/types/database";
@@ -59,10 +61,10 @@ export function QuizSetupForm({
   }
 
   return (
-    <Card className="p-6">
-      <div className="space-y-5">
+    <Card className="p-6 sm:p-8">
+      <div className="space-y-6">
         {error ? (
-          <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-xs font-medium text-red-800">
+          <div className="rounded-xl border border-red-200 bg-red-50 p-3 text-xs font-medium text-red-800 dark:border-red-500/30 dark:bg-red-500/15 dark:text-red-200">
             {error}
           </div>
         ) : null}
@@ -112,7 +114,7 @@ export function QuizSetupForm({
 
         <div className="space-y-2">
           <Label>Number of Questions</Label>
-          <div className="grid grid-cols-4 gap-2">
+          <div className="grid grid-cols-4 gap-2.5">
             {[5, 10, 15, 20].map((c) => (
               <button
                 key={c}
@@ -120,10 +122,10 @@ export function QuizSetupForm({
                 onClick={() => setQuestionCount(c)}
                 aria-pressed={questionCount === c}
                 className={cn(
-                  "rounded-xl border px-3 py-2.5 text-sm font-semibold transition-colors",
+                  "rounded-xl border px-3 py-3 text-sm font-semibold tabular-nums transition-all active:scale-[0.98]",
                   questionCount === c
-                    ? "border-primary bg-secondary text-secondary-foreground"
-                    : "border-input bg-card text-muted-foreground hover:text-foreground"
+                    ? "border-primary bg-secondary text-secondary-foreground shadow-[var(--shadow-card)]"
+                    : "border-input bg-card text-muted-foreground hover:border-foreground/25 hover:text-foreground"
                 )}
               >
                 {c}
@@ -144,7 +146,7 @@ export function QuizSetupForm({
                   onClick={() => toggleType(t.key)}
                   aria-pressed={active}
                   className={cn(
-                    "rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors",
+                    "rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all",
                     active
                       ? "border-primary bg-secondary text-secondary-foreground"
                       : "border-input bg-card text-muted-foreground hover:text-foreground"
@@ -157,7 +159,7 @@ export function QuizSetupForm({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-5">
           <p className="text-xs text-muted-foreground">
             Answers are graded securely on the server—correct choices are never sent early.
           </p>
@@ -251,86 +253,108 @@ export function QuizRunner({
       </div>
       <ProgressBar value={pct} label="Quiz progress" />
 
-      <Card className="p-6 sm:p-8">
-        <Badge variant="violet" className="mb-4 uppercase">
-          {q.questionType}
-        </Badge>
-        <h2 className="text-lg font-bold leading-snug sm:text-xl">{q.promptText}</h2>
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={q.id}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -12 }}
+          transition={{ duration: 0.24, ease: CALM_EASE }}
+        >
+          <Card className="p-6 shadow-[var(--shadow-elevated)] sm:p-9">
+            <Badge variant="ember" className="mb-4 uppercase">
+              {q.questionType}
+            </Badge>
+            <h2 className="font-display text-3xl leading-snug text-foreground sm:text-4xl">
+              {q.promptText}
+            </h2>
 
-        <div className="mt-6 space-y-2.5" role="group" aria-label="Answer choices">
-          {q.options.map((opt, oi) => {
-            const isChosen = (q.answered ? q.selectedAnswer : selected) === opt;
-            const isRight = q.answered && q.correctAnswer === opt;
-            const isWrong = q.answered && isChosen && !isRight;
-            return (
-              <button
-                key={`${q.id}-${oi}`}
-                type="button"
-                disabled={q.answered || submitting}
-                onClick={() => {
-                  setSelected(opt);
-                  setError(null);
-                }}
-                aria-pressed={isChosen}
+            <div className="mt-7 space-y-2.5" role="group" aria-label="Answer choices">
+              {q.options.map((opt, oi) => {
+                const isChosen = (q.answered ? q.selectedAnswer : selected) === opt;
+                const isRight = q.answered && q.correctAnswer === opt;
+                const isWrong = q.answered && isChosen && !isRight;
+                return (
+                  <button
+                    key={`${q.id}-${oi}`}
+                    type="button"
+                    disabled={q.answered || submitting}
+                    onClick={() => {
+                      setSelected(opt);
+                      setError(null);
+                    }}
+                    aria-pressed={isChosen}
+                    className={cn(
+                      "flex w-full items-center gap-3.5 rounded-2xl border px-4 py-3.5 text-left text-sm transition-all active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      isRight
+                        ? "border-emerald-500 bg-emerald-500/12 font-semibold text-emerald-900 dark:text-emerald-200"
+                        : isWrong
+                          ? "border-red-500 bg-red-500/12 text-red-900 dark:text-red-200"
+                          : isChosen
+                            ? "border-primary bg-secondary font-semibold text-secondary-foreground"
+                            : "border-input bg-card hover:border-foreground/25 hover:bg-surface/70"
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        "flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold",
+                        isChosen && !q.answered
+                          ? "bg-primary text-primary-foreground"
+                          : "bg-muted text-foreground"
+                      )}
+                    >
+                      {letters[oi] ?? oi + 1}
+                    </span>
+                    <span className="flex-1">{opt}</span>
+                    {isRight ? <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" /> : null}
+                    {isWrong ? <XCircle className="h-4 w-4 shrink-0 text-red-600" /> : null}
+                  </button>
+                );
+              })}
+            </div>
+
+            {q.answered ? (
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.22, ease: CALM_EASE }}
+                role="status"
                 className={cn(
-                  "flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                  isRight
-                    ? "border-emerald-500 bg-emerald-50 font-semibold text-emerald-900 dark:bg-emerald-500/15 dark:text-emerald-200"
-                    : isWrong
-                      ? "border-red-500 bg-red-50 text-red-900 dark:bg-red-500/15 dark:text-red-200"
-                      : isChosen
-                        ? "border-primary bg-secondary font-semibold text-secondary-foreground"
-                        : "border-input bg-card hover:bg-muted"
+                  "mt-5 rounded-2xl border p-4 text-xs leading-relaxed",
+                  q.isCorrect
+                    ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-900 dark:text-emerald-200"
+                    : "border-red-500/30 bg-red-500/10 text-red-900 dark:text-red-200"
                 )}
               >
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-muted text-xs font-bold">
-                  {letters[oi] ?? oi + 1}
-                </span>
-                <span className="flex-1">{opt}</span>
-                {isRight ? <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" /> : null}
-                {isWrong ? <XCircle className="h-4 w-4 shrink-0 text-red-600" /> : null}
-              </button>
-            );
-          })}
-        </div>
+                <p className="font-bold">{q.isCorrect ? "Correct answer!" : "Incorrect"}</p>
+                <p className="mt-1">
+                  {!q.isCorrect ? (
+                    <>
+                      Correct answer: <strong>{q.correctAnswer}</strong>.{" "}
+                    </>
+                  ) : null}
+                  {q.explanation}
+                </p>
+              </motion.div>
+            ) : null}
 
-        {q.answered ? (
-          <div
-            role="status"
-            className={cn(
-              "mt-5 rounded-xl border p-4 text-xs leading-relaxed",
-              q.isCorrect
-                ? "border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-200"
-                : "border-red-200 bg-red-50 text-red-900 dark:border-red-500/30 dark:bg-red-500/15 dark:text-red-200"
-            )}
-          >
-            <p className="font-bold">{q.isCorrect ? "Correct answer!" : "Incorrect"}</p>
-            <p className="mt-1">
-              {!q.isCorrect ? (
-                <>
-                  Correct answer: <strong>{q.correctAnswer}</strong>.{" "}
-                </>
-              ) : null}
-              {q.explanation}
-            </p>
-          </div>
-        ) : null}
-
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t pt-5">
-          <span className="text-xs font-semibold text-destructive">{error ?? ""}</span>
-          {q.answered ? (
-            <Button onClick={onNext}>
-              {index === questions.length - 1 ? "View Results" : "Next Question"}
-              <ArrowRight className="h-4 w-4" />
-            </Button>
-          ) : (
-            <Button onClick={onSubmit} disabled={submitting}>
-              {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-              Submit Answer
-            </Button>
-          )}
-        </div>
-      </Card>
+            <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t pt-5">
+              <span className="text-xs font-semibold text-destructive">{error ?? ""}</span>
+              {q.answered ? (
+                <Button onClick={onNext}>
+                  {index === questions.length - 1 ? "View Results" : "Next Question"}
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              ) : (
+                <Button onClick={onSubmit} disabled={submitting}>
+                  {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+                  Submit Answer
+                </Button>
+              )}
+            </div>
+          </Card>
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 }

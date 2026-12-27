@@ -26,6 +26,13 @@ import {
   ProgressBar,
   difficultyBadgeVariant
 } from "@/components/ui/primitives";
+import {
+  AnimatedNumber,
+  FadeInItem,
+  FadeInStagger,
+  RadialGoalRing
+} from "@/components/shared/motion";
+import { TiltCard } from "@/components/shared/spatial-3d";
 import { ActivityBarChart, MasteryRing } from "@/components/shared/svg-charts";
 import { SpeakButton } from "@/components/shared/speak-button";
 import { BookmarkToggleButton, LearnToggleButton } from "@/features/student/word-actions";
@@ -56,149 +63,184 @@ export default async function DashboardPage() {
   const dailyPct =
     data.dailyGoal > 0 ? Math.min(100, Math.round((data.learnedToday / data.dailyGoal) * 100)) : 0;
   const studyMinutes = Math.round(data.totalStudySeconds / 60);
+  const firstName = (auth.fullName || "Learner").split(/\s+/)[0];
 
   return (
     <div className="space-y-6">
       <LegacyMigrationCard />
       <AiInsightsCard initial={initialInsights} />
 
-      {/* Hero Row */}
-      <div className="grid gap-5 lg:grid-cols-[1.35fr_1fr]">
-        <Card className="flex flex-col justify-between gap-6 p-6 sm:p-7">
-          <div>
-            <Badge variant="primary">
-              <Sparkles className="h-3 w-3" />{" "}
-              {new Date().toLocaleDateString("en-US", {
-                weekday: "short",
-                month: "short",
-                day: "numeric"
-              })}
-            </Badge>
-            <h1 className="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
-              Welcome back, {auth.fullName || "Learner"}
-            </h1>
-            <p className="mt-2 max-w-lg text-sm text-muted-foreground">
-              Every statistic on this dashboard is powered directly by your Supabase learning
-              history—stay consistent toward your daily goal of {data.dailyGoal} words.
-            </p>
-            <div className="mt-4 max-w-sm space-y-1.5">
-              <div className="flex items-center justify-between text-xs font-semibold">
-                <span>Daily Goal Progress</span>
-                <span className="tabular-nums text-primary">
-                  {data.learnedToday}/{data.dailyGoal} today
-                </span>
+      {/* Editorial Hero Row */}
+      <div className="grid gap-5 lg:grid-cols-[1.3fr_1fr]">
+        <Card className="atelier-grid flex flex-col justify-between gap-6 p-6 sm:p-8">
+          <div className="flex flex-wrap items-start justify-between gap-5">
+            <div className="min-w-0 flex-1">
+              <div className="inline-flex items-center gap-2">
+                <Badge variant="primary">
+                  <Sparkles className="h-3 w-3" />{" "}
+                  {new Date().toLocaleDateString("en-US", {
+                    weekday: "short",
+                    month: "short",
+                    day: "numeric"
+                  })}
+                </Badge>
+                {data.currentStreak > 0 ? (
+                  <Badge variant="ember">
+                    <Flame className="h-3 w-3" /> {data.currentStreak}-day streak
+                  </Badge>
+                ) : null}
               </div>
-              <ProgressBar value={dailyPct} label="Daily learning goal progress" />
+
+              <h1 className="font-display mt-4 text-4xl leading-[1.02] text-foreground sm:text-5xl">
+                Welcome back, <em className="text-primary">{firstName}</em>
+              </h1>
+              <p className="mt-2.5 max-w-md text-sm leading-relaxed text-muted-foreground">
+                Live progress synced directly from Supabase. Keep steady momentum toward today&apos;s
+                goal of {data.dailyGoal} words.
+              </p>
             </div>
+
+            <RadialGoalRing
+              percentage={dailyPct}
+              size={96}
+              strokeWidth={8}
+              label={`${data.learnedToday}/${data.dailyGoal}`}
+              sublabel="Today"
+            />
           </div>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap items-center gap-3 border-t pt-5">
             <Link href="/learn" className={cn(buttonVariants())}>
-              <BookOpen className="h-4 w-4" /> Start Learning
+              <BookOpen className="h-4 w-4" /> Start Flashcards
             </Link>
             <Link href="/quiz" className={cn(buttonVariants({ variant: "outline" }))}>
               <Brain className="h-4 w-4" /> Take a Quiz
             </Link>
+            <Link href="/ai/tutor" className={cn(buttonVariants({ variant: "ghost" }))}>
+              <Sparkles className="h-4 w-4 text-primary" /> Ask AI Tutor
+            </Link>
           </div>
         </Card>
 
-        {/* Word of the Day */}
-        <Card className="flex flex-col justify-between bg-surface p-6">
-          {data.wordOfTheDay ? (
-            <>
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-primary">
-                    <Sparkles className="h-3.5 w-3.5" /> Word of the Day
-                  </span>
-                  <Badge variant={difficultyBadgeVariant(data.wordOfTheDay.difficulty)}>
-                    {data.wordOfTheDay.difficulty}
-                  </Badge>
+        {/* Interactive 3D Tilt Word of the Day */}
+        <TiltCard className="group h-full" maxTilt={5}>
+          <Card className="flex h-full flex-col justify-between overflow-hidden bg-foreground p-6 text-background shadow-[var(--shadow-elevated)] sm:p-7">
+            {data.wordOfTheDay ? (
+              <>
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] opacity-75">
+                      <span className="h-1.5 w-1.5 rounded-full bg-ember" />
+                      Word of the Day
+                    </span>
+                    <span className="rounded-full bg-background/12 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em]">
+                      {data.wordOfTheDay.difficulty}
+                    </span>
+                  </div>
+                  <h2 className="font-display mt-4 text-4xl leading-none tracking-[-0.02em] sm:text-5xl">
+                    {data.wordOfTheDay.word}
+                  </h2>
+                  <p className="mt-1.5 text-xs font-medium opacity-70">
+                    {data.wordOfTheDay.pronunciation} · {data.wordOfTheDay.part_of_speech}
+                  </p>
+                  <p className="mt-4 text-sm leading-relaxed opacity-90">
+                    {data.wordOfTheDay.definition}
+                  </p>
+                  <blockquote className="mt-3 border-l-2 border-ember pl-3 text-xs italic opacity-75">
+                    &ldquo;{data.wordOfTheDay.example_sentence}&rdquo;
+                  </blockquote>
                 </div>
-                <h2 className="mt-3 text-2xl font-extrabold tracking-tight">
-                  {data.wordOfTheDay.word}
-                </h2>
-                <p className="mt-0.5 text-xs font-medium text-primary">
-                  {data.wordOfTheDay.pronunciation} · {data.wordOfTheDay.part_of_speech}
-                </p>
-                <p className="mt-3 text-sm text-foreground">{data.wordOfTheDay.definition}</p>
-                <p className="mt-2 border-l-2 border-primary/40 pl-3 text-xs italic text-muted-foreground">
-                  &ldquo;{data.wordOfTheDay.example_sentence}&rdquo;
-                </p>
-              </div>
-              <div className="mt-4 flex flex-wrap items-center gap-2">
-                <Link
-                  href={`/vocabulary/${data.wordOfTheDay.slug ?? data.wordOfTheDay.word.toLowerCase()}`}
-                  className={cn(buttonVariants({ size: "sm" }))}
-                >
-                  Details <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-                <SpeakButton text={data.wordOfTheDay.word} label="Listen" />
-                <LearnToggleButton
-                  wordId={data.wordOfTheDay.id}
-                  initialLearned={data.wordOfTheDay.isLearned}
-                  compact
-                />
-                <BookmarkToggleButton
-                  wordId={data.wordOfTheDay.id}
-                  initialBookmarked={data.wordOfTheDay.isBookmarked}
-                  compact
-                />
-              </div>
-            </>
-          ) : (
-            <EmptyState
-              icon={<Sparkles className="h-5 w-5" />}
-              title="No published words yet"
-              description="Ask an administrator to publish vocabulary words."
-            />
-          )}
-        </Card>
+                <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-background/12 pt-4">
+                  <Link
+                    href={`/vocabulary/${data.wordOfTheDay.slug ?? data.wordOfTheDay.word.toLowerCase()}`}
+                    className={cn(
+                      buttonVariants({ size: "sm" }),
+                      "bg-background text-foreground hover:bg-background/90"
+                    )}
+                  >
+                    Explore <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                  <div className="rounded-lg bg-background/10 text-background">
+                    <SpeakButton text={data.wordOfTheDay.word} label="Listen" />
+                  </div>
+                  <LearnToggleButton
+                    wordId={data.wordOfTheDay.id}
+                    initialLearned={data.wordOfTheDay.isLearned}
+                    compact
+                  />
+                  <BookmarkToggleButton
+                    wordId={data.wordOfTheDay.id}
+                    initialBookmarked={data.wordOfTheDay.isBookmarked}
+                    compact
+                  />
+                </div>
+              </>
+            ) : (
+              <EmptyState
+                icon={<Sparkles className="h-5 w-5" />}
+                title="No published words yet"
+                description="Ask an administrator to publish vocabulary words."
+              />
+            )}
+          </Card>
+        </TiltCard>
       </div>
 
-      {/* Live Stats Grid */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Live Animated KPI Grid */}
+      <FadeInStagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[
           {
             label: "Available Words",
-            val: data.totalWords,
+            numeric: data.totalWords,
+            suffix: "",
             sub: `${data.categories.length} active categories`,
-            icon: BookOpen
+            icon: BookOpen,
+            accent: "bg-secondary text-primary"
           },
           {
             label: "Words Learned",
-            val: data.learnedCount,
+            numeric: data.learnedCount,
+            suffix: "",
             sub: `${Math.max(0, data.totalWords - data.learnedCount)} remaining`,
-            icon: CheckCircle2
+            icon: CheckCircle2,
+            accent: "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300"
           },
           {
             label: "Current Streak",
-            val: `${data.currentStreak}d`,
+            numeric: data.currentStreak,
+            suffix: "d",
             sub: data.currentStreak > 0 ? "Consecutive active days" : "Learn a word to start",
-            icon: Flame
+            icon: Flame,
+            accent: "bg-ember-soft text-ember"
           },
           {
             label: "Quiz Accuracy",
-            val: data.quizzesCompleted > 0 ? `${data.averageAccuracy}%` : "—",
+            numeric: data.quizzesCompleted > 0 ? data.averageAccuracy : null,
+            suffix: "%",
             sub:
               data.quizzesCompleted > 0
                 ? `${data.quizzesCompleted} quizzes · ${studyMinutes}m study`
                 : `${data.bookmarkedCount} bookmarked`,
-            icon: Target
+            icon: Target,
+            accent: "bg-secondary text-primary"
           }
-        ].map(({ label, val, sub, icon: Icon }) => (
-          <Card key={label} className="p-5">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-muted-foreground">{label}</span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-secondary text-primary">
-                <Icon className="h-4 w-4" />
-              </span>
-            </div>
-            <p className="mt-3 text-2xl font-extrabold tabular-nums">{val}</p>
-            <p className="mt-1 text-xs text-muted-foreground">{sub}</p>
-          </Card>
+        ].map(({ label, numeric, suffix, sub, icon: Icon, accent }) => (
+          <FadeInItem key={label}>
+            <Card className="p-5 transition-transform duration-200 hover:-translate-y-0.5">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-medium text-muted-foreground">{label}</span>
+                <span className={cn("flex h-8 w-8 items-center justify-center rounded-xl", accent)}>
+                  <Icon className="h-4 w-4" />
+                </span>
+              </div>
+              <p className="font-display mt-3 text-4xl leading-none text-foreground tabular-nums">
+                {numeric !== null ? <AnimatedNumber value={numeric} suffix={suffix} /> : "—"}
+              </p>
+              <p className="mt-2 text-xs text-muted-foreground">{sub}</p>
+            </Card>
+          </FadeInItem>
         ))}
-      </div>
+      </FadeInStagger>
 
       {/* Middle Analytics Row */}
       <div className="grid gap-5 lg:grid-cols-2">
@@ -220,7 +262,7 @@ export default async function DashboardPage() {
                   {data.learnedCount} of {data.totalWords} published words mastered
                 </p>
                 <p className="flex items-center gap-1.5 text-muted-foreground">
-                  <Bookmark className="h-3.5 w-3.5 text-amber-500" /> {data.bookmarkedCount} saved
+                  <Bookmark className="h-3.5 w-3.5 text-ember" /> {data.bookmarkedCount} saved
                   bookmarks
                 </p>
                 <p className="flex items-center gap-1.5 text-muted-foreground">
@@ -261,7 +303,7 @@ export default async function DashboardPage() {
                   <Link
                     key={q.id}
                     href={`/quiz/results/${q.id}`}
-                    className="flex items-center justify-between rounded-xl border bg-muted/40 px-4 py-3 transition-colors hover:bg-muted"
+                    className="flex items-center justify-between rounded-xl border bg-surface/50 px-4 py-3 transition-all hover:border-primary/30 hover:bg-surface"
                   >
                     <div>
                       <p className="text-sm font-semibold">
@@ -302,13 +344,15 @@ export default async function DashboardPage() {
               <Link
                 key={w.id}
                 href={`/vocabulary/${w.slug ?? w.word.toLowerCase()}`}
-                className="rounded-xl border bg-muted/30 p-3 transition-colors hover:border-primary/40 hover:bg-secondary/40"
+                className="group rounded-xl border bg-surface/40 p-3.5 transition-all hover:-translate-y-0.5 hover:border-primary/35 hover:bg-card"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-bold">{w.word}</span>
+                  <span className="font-display text-xl leading-none text-foreground group-hover:text-primary">
+                    {w.word}
+                  </span>
                   <Badge variant={difficultyBadgeVariant(w.difficulty)}>{w.difficulty}</Badge>
                 </div>
-                <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{w.definition}</p>
+                <p className="mt-1.5 line-clamp-2 text-xs text-muted-foreground">{w.definition}</p>
               </Link>
             ))}
           </CardContent>
@@ -324,13 +368,15 @@ export default async function DashboardPage() {
               View All
             </Link>
           </CardHeader>
-          <CardContent className="space-y-3">
+          <CardContent className="space-y-3.5">
             {data.categories.slice(0, 5).map((cat) => {
               const pct = cat.wordCount > 0 ? Math.round((cat.learnedCount / cat.wordCount) * 100) : 0;
               return (
-                <Link key={cat.id} href={`/categories/${cat.slug}`} className="block space-y-1">
+                <Link key={cat.id} href={`/categories/${cat.slug}`} className="group block space-y-1.5">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold hover:text-primary">{cat.name}</span>
+                    <span className="font-semibold transition-colors group-hover:text-primary">
+                      {cat.name}
+                    </span>
                     <span className="tabular-nums text-muted-foreground">
                       {cat.learnedCount}/{cat.wordCount}
                     </span>

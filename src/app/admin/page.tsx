@@ -13,8 +13,13 @@ export default async function AdminOverviewPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold tracking-tight">Admin Dashboard</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
+          Operations Console
+        </p>
+        <h1 className="font-display mt-1 text-4xl leading-none text-foreground sm:text-5xl">
+          Admin Dashboard
+        </h1>
+        <p className="mt-2 text-sm text-muted-foreground">
           Live platform metrics sourced directly from Supabase PostgreSQL.
         </p>
       </div>
@@ -42,7 +47,9 @@ export default async function AdminOverviewPage() {
               <span>{label}</span>
               <Icon className="h-4 w-4 text-primary" />
             </div>
-            <p className="mt-2 text-2xl font-extrabold tabular-nums">{val}</p>
+            <p className="font-display mt-2 text-4xl leading-none text-foreground tabular-nums">
+              {val}
+            </p>
             <p className="text-[11px] text-muted-foreground">{sub}</p>
           </Card>
         ))}

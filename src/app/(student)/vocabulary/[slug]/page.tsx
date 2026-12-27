@@ -35,12 +35,12 @@ export default async function WordDetailPage({
     <div className="mx-auto max-w-4xl space-y-6">
       <Link
         href="/vocabulary"
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground"
+        className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:text-foreground"
       >
         <ArrowLeft className="h-3.5 w-3.5" /> Back to Vocabulary Library
       </Link>
 
-      <Card className="p-6 sm:p-8">
+      <Card className="atelier-grid p-7 shadow-[var(--shadow-elevated)] sm:p-10">
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="primary">{word.part_of_speech}</Badge>
           <Badge variant={difficultyBadgeVariant(word.difficulty)}>{word.difficulty}</Badge>
@@ -52,10 +52,12 @@ export default async function WordDetailPage({
           {word.isLearned ? <Badge variant="success">Learned</Badge> : null}
         </div>
 
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">{word.word}</h1>
-        <div className="mt-3 flex flex-wrap items-center gap-3">
+        <h1 className="font-display mt-5 text-5xl leading-none text-foreground sm:text-6xl">
+          {word.word}
+        </h1>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
           {word.pronunciation ? (
-            <span className="rounded-full bg-secondary px-3 py-1 text-sm font-medium text-secondary-foreground">
+            <span className="rounded-full border border-border bg-surface px-3.5 py-1 text-sm font-medium text-muted-foreground">
               {word.pronunciation}
             </span>
           ) : null}
@@ -72,37 +74,42 @@ export default async function WordDetailPage({
           <img
             src={word.image_url}
             alt={`Illustration for ${word.word}`}
-            className="mt-6 max-h-64 w-full rounded-xl border object-cover"
+            className="mt-6 max-h-64 w-full rounded-2xl border object-cover"
           />
         ) : null}
 
-        <div className="mt-7 space-y-5">
+        <div className="mt-8 space-y-6 border-t pt-7">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
               Definition
             </p>
-            <p className="mt-1 text-lg font-semibold">{word.definition}</p>
+            <p className="mt-1.5 text-xl font-medium leading-snug text-foreground">
+              {word.definition}
+            </p>
           </div>
           {word.explanation ? (
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                 Simple Explanation
               </p>
-              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
                 {word.explanation}
               </p>
             </div>
           ) : null}
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
               Example Sentences
             </p>
-            <div className="mt-2 space-y-2">
-              <blockquote className="rounded-xl border-l-4 border-primary bg-muted p-4 text-sm italic">
+            <div className="mt-2.5 space-y-2.5">
+              <blockquote className="rounded-r-2xl border-l-4 border-ember bg-surface/70 p-4 text-sm italic text-foreground">
                 &ldquo;{word.example_sentence}&rdquo;
               </blockquote>
               {word.extra_examples.map((ex, i) => (
-                <blockquote key={i} className="rounded-xl border-l-2 border-border bg-muted/50 p-3 text-sm italic">
+                <blockquote
+                  key={i}
+                  className="rounded-r-xl border-l-2 border-border bg-surface/40 p-3.5 text-sm italic text-muted-foreground"
+                >
                   &ldquo;{ex}&rdquo;
                 </blockquote>
               ))}
@@ -112,7 +119,7 @@ export default async function WordDetailPage({
           {word.synonyms.length > 0 || word.antonyms.length > 0 ? (
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                   Synonyms
                 </p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
@@ -128,7 +135,7 @@ export default async function WordDetailPage({
                 </div>
               </div>
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                   Antonyms
                 </p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
@@ -162,15 +169,19 @@ export default async function WordDetailPage({
 
       {related.length > 0 ? (
         <div className="space-y-3">
-          <h2 className="text-base font-bold">Related Words in {word.category?.name}</h2>
+          <h2 className="font-display text-2xl text-foreground">
+            Related in {word.category?.name}
+          </h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {related.map((r) => (
               <Link
                 key={r.id}
                 href={`/vocabulary/${r.slug ?? r.word.toLowerCase()}`}
-                className="rounded-xl border bg-card p-4 transition-colors hover:border-primary/40"
+                className="group rounded-2xl border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary/35"
               >
-                <p className="font-bold">{r.word}</p>
+                <p className="font-display text-xl text-foreground group-hover:text-primary">
+                  {r.word}
+                </p>
                 <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{r.definition}</p>
               </Link>
             ))}
