@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight, RotateCcw, RotateCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge, Card, ProgressBar, difficultyBadgeVariant } from "@/components/ui/primitives";
 import { CALM_EASE, FLIP_SPRING } from "@/components/shared/motion";
+import { CheckCircle2 } from "lucide-react";
 import { SpeakButton } from "@/components/shared/speak-button";
 import { BookmarkToggleButton, LearnToggleButton } from "@/features/student/word-actions";
 import type { EnrichedVocabularyWord } from "@/services/vocabulary.service";
@@ -73,15 +74,22 @@ export function LearnSessionPlayer({
       </div>
       <ProgressBar value={pct} label="Learning session progress" />
 
-      {/* Interactive 3D Flip Flashcard */}
+      {/* Interactive Swipeable 3D Flip Flashcard */}
       <AnimatePresence mode="wait">
         <motion.div
           key={current.id}
-          initial={{ opacity: 0, x: 18 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: -18 }}
+          initial={{ opacity: 0, x: 24, scale: 0.98 }}
+          animate={{ opacity: 1, x: 0, scale: 1 }}
+          exit={{ opacity: 0, x: -24, scale: 0.98 }}
           transition={{ duration: 0.24, ease: CALM_EASE }}
-          className="perspective-1200"
+          drag="x"
+          dragConstraints={{ left: 0, right: 0 }}
+          dragElastic={0.22}
+          onDragEnd={(_e, info) => {
+            if (info.offset.x < -85 && index < words.length - 1) go(index + 1);
+            else if (info.offset.x > 85 && index > 0) go(index - 1);
+          }}
+          className="perspective-1200 touch-pan-y"
         >
           <motion.div
             role="button"
@@ -197,9 +205,15 @@ export function LearnSessionPlayer({
         <Button variant="ghost" size="sm" onClick={() => go(0)}>
           <RotateCcw className="h-3.5 w-3.5" /> Restart
         </Button>
-        <Button onClick={() => go(index + 1)} disabled={index === words.length - 1}>
-          Next Card <ChevronRight className="h-4 w-4" />
-        </Button>
+        {index === words.length - 1 ? (
+          <Button variant="ink" onClick={() => go(0)}>
+            <CheckCircle2 className="h-4 w-4" /> Complete · Restart
+          </Button>
+        ) : (
+          <Button onClick={() => go(index + 1)}>
+            Next Card <ChevronRight className="h-4 w-4" />
+          </Button>
+        )}
       </div>
     </div>
   );

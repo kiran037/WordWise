@@ -13,7 +13,8 @@ import {
 import { buttonVariants } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { FadeInItem, FadeInStagger, PageTransition, ScrollReveal } from "@/components/shared/motion";
-import { SpatialWordPrism, TiltCard } from "@/components/shared/spatial-3d";
+import { SpatialWordPrism } from "@/components/shared/spatial-3d";
+import { LandingPlayground } from "@/components/shared/landing-playground";
 import { ROUTES, SITE_CONFIG } from "@/config/site";
 import { cn } from "@/lib/utils";
 
@@ -148,48 +149,9 @@ export default function HomePage() {
             </p>
           </ScrollReveal>
 
-          <div className="mt-12 grid gap-5 lg:grid-cols-[1.25fr_0.75fr]">
+          <div className="mt-12 grid gap-5 lg:grid-cols-[1.3fr_0.7fr]">
             <ScrollReveal>
-              <TiltCard className="group h-full" maxTilt={4}>
-                <div className="flex h-full flex-col justify-between rounded-[28px] border bg-card p-7 shadow-[var(--shadow-card)] sm:p-9">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-[11px] font-semibold text-secondary-foreground">
-                      <Sparkles className="h-3.5 w-3.5" /> Streaming AI Tutor
-                    </span>
-                    <span className="text-[11px] font-medium text-muted-foreground">
-                      Grounded in 546 curated entries
-                    </span>
-                  </div>
-
-                  <div className="my-8 space-y-4">
-                    <div className="ml-auto max-w-[82%] rounded-2xl bg-foreground px-4 py-3 text-sm text-background">
-                      How do I remember the difference between <em>affect</em> and <em>effect</em>?
-                    </div>
-                    <div className="max-w-[90%] rounded-2xl border bg-surface px-5 py-4 text-sm leading-relaxed text-foreground">
-                      <p className="font-semibold text-primary">Think R·A·V·E·N:</p>
-                      <p className="mt-1.5 text-muted-foreground">
-                        <strong className="text-foreground">Affect</strong> is usually a{" "}
-                        <strong className="text-foreground">Verb</strong> (an action) →{" "}
-                        <em>&ldquo;Rain affected our plans.&rdquo;</em>
-                        <br />
-                        <strong className="text-foreground">Effect</strong> is usually a{" "}
-                        <strong className="text-foreground">Noun</strong> (a result) →{" "}
-                        <em>&ldquo;The effect was immediate.&rdquo;</em>
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between border-t pt-4 text-xs text-muted-foreground">
-                    <span>Real-time Server-Sent Events · Persistent Saved History</span>
-                    <Link
-                      href={ROUTES.register}
-                      className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
-                    >
-                      Try it <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
-                </div>
-              </TiltCard>
+              <LandingPlayground />
             </ScrollReveal>
 
             <ScrollReveal delay={0.08}>

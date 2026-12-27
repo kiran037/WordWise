@@ -2,22 +2,27 @@
 
 import * as React from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   AlertCircle,
+  Check,
   Clock,
   Copy,
+  History,
   MessageSquare,
   MessageSquarePlus,
   RefreshCw,
   Send,
   Sparkles,
   Square,
-  Trash2
+  Trash2,
+  X
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { AiResponse, AiThinkingIndicator } from "@/components/shared/ai-response";
-import { Badge, Card, Label, Select, Textarea } from "@/components/ui/primitives";
+import { CALM_EASE, SUBTLE_SPRING } from "@/components/shared/motion";
+import { Badge, Card, Label, Select } from "@/components/ui/primitives";
 import {
   deleteConversationAction,
   getConversationMessagesAction,
@@ -108,6 +113,25 @@ export function AiChatClient({
   const [pendingDeleteId, setPendingDeleteId] = React.useState<string | null>(null);
   const [deleting, setDeleting] = React.useState(false);
   const [streamingMsgId, setStreamingMsgId] = React.useState<string | null>(null);
+  const [copiedMsgId, setCopiedMsgId] = React.useState<string | null>(null);
+  const [mobileHistoryOpen, setMobileHistoryOpen] = React.useState(false);
+  const composerRef = React.useRef<HTMLTextAreaElement>(null);
+
+  function handleCopy(msgId: string, content: string) {
+    void navigator.clipboard?.writeText(content);
+    setCopiedMsgId(msgId);
+    window.setTimeout(() => {
+      setCopiedMsgId((prev) => (prev === msgId ? null : prev));
+    }, 1800);
+  }
+
+  // Auto-grow composer cleanly (max 148px)
+  React.useEffect(() => {
+    const el = composerRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${Math.min(el.scrollHeight, 148)}px`;
+  }, [input]);
 
   const bottomRef = React.useRef<HTMLDivElement>(null);
   const idCounterRef = React.useRef(0);
@@ -431,153 +455,223 @@ export function AiChatClient({
     }
   }
 
-  return (
-    <div className="grid gap-5 lg:grid-cols-[290px_1fr]">
-      {/* Saved History Sidebar */}
-      <Card className="flex max-h-[680px] flex-col p-4">
-        <Button onClick={startNew} className="w-full" size="sm">
-          <MessageSquarePlus className="h-4 w-4" /> New {mode === "conversation" ? "Practice" : "Chat"}
-        </Button>
+  const historyPanel = (
+    <div className="flex h-full flex-col">
+      <Button
+        onClick={() => {
+          startNew();
+          setMobileHistoryOpen(false);
+        }}
+        className="w-full"
+        size="sm"
+      >
+        <MessageSquarePlus className="h-4 w-4" /> New {mode === "conversation" ? "Practice" : "Chat"}
+      </Button>
 
-        <div className="mt-4 space-y-2">
-          <Label htmlFor="ai-level">Learning Level</Label>
-          <Select id="ai-level" value={level} onChange={(e) => setLevel(e.target.value as LearningLevel)}>
-            {LEARNING_LEVELS.map((l) => (
-              <option key={l} value={l}>
-                {l}
+      <div className="mt-4 space-y-1.5">
+        <Label htmlFor="ai-level">Learning Level</Label>
+        <Select id="ai-level" value={level} onChange={(e) => setLevel(e.target.value as LearningLevel)}>
+          {LEARNING_LEVELS.map((l) => (
+            <option key={l} value={l}>
+              {l}
+            </option>
+          ))}
+        </Select>
+      </div>
+
+      {mode === "conversation" ? (
+        <div className="mt-3 space-y-1.5">
+          <Label htmlFor="ai-scenario">Scenario</Label>
+          <Select
+            id="ai-scenario"
+            value={scenario}
+            onChange={(e) => setScenario(e.target.value)}
+            disabled={Boolean(activeId)}
+          >
+            {CONVERSATION_SCENARIOS.map((sc) => (
+              <option key={sc} value={sc}>
+                {sc}
               </option>
             ))}
           </Select>
         </div>
+      ) : null}
 
-        {mode === "conversation" ? (
-          <div className="mt-3 space-y-1.5">
-            <Label htmlFor="ai-scenario">Scenario</Label>
-            <Select
-              id="ai-scenario"
-              value={scenario}
-              onChange={(e) => setScenario(e.target.value)}
-              disabled={Boolean(activeId)}
-            >
-              {CONVERSATION_SCENARIOS.map((sc) => (
-                <option key={sc} value={sc}>
-                  {sc}
-                </option>
-              ))}
-            </Select>
+      <div className="mb-2 mt-5 flex items-center justify-between gap-2">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+          Saved History
+        </p>
+        <button
+          type="button"
+          onClick={() => void refreshHistory()}
+          disabled={historyLoading}
+          aria-label="Refresh saved history"
+          className="rounded-md p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-50"
+        >
+          <RefreshCw className={cn("h-3 w-3", historyLoading && "animate-spin")} />
+        </button>
+      </div>
+
+      <div className="flex-1 space-y-1 overflow-y-auto pr-0.5">
+        {historyLoading ? (
+          <div className="space-y-2" aria-label="Loading saved conversations">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="animate-pulse rounded-xl border bg-surface/50 p-2.5">
+                <div className="h-3.5 w-3/4 rounded bg-muted" />
+                <div className="mt-2 h-2.5 w-full rounded bg-muted/80" />
+                <div className="mt-1.5 h-2 w-1/3 rounded bg-muted/70" />
+              </div>
+            ))}
           </div>
-        ) : null}
-
-        <div className="mb-2 mt-5 flex items-center justify-between gap-2">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-            Saved History
-          </p>
-          <button
-            type="button"
-            onClick={() => void refreshHistory()}
-            disabled={historyLoading}
-            aria-label="Refresh saved history"
-            className="rounded-md p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-50"
-          >
-            <RefreshCw className={cn("h-3 w-3", historyLoading && "animate-spin")} />
-          </button>
-        </div>
-
-        <div className="flex-1 space-y-1.5 overflow-y-auto pr-0.5">
-          {historyLoading ? (
-            <div className="space-y-2" aria-label="Loading saved conversations">
-              {[0, 1, 2].map((i) => (
-                <div key={i} className="animate-pulse rounded-xl border bg-muted/40 p-2.5">
-                  <div className="h-3.5 w-3/4 rounded bg-muted" />
-                  <div className="mt-2 h-2.5 w-full rounded bg-muted/80" />
-                  <div className="mt-1.5 h-2 w-1/3 rounded bg-muted/70" />
-                </div>
-              ))}
-            </div>
-          ) : historyError ? (
-            <div className="rounded-xl border border-red-200/80 bg-red-50/70 p-3 text-center text-xs dark:border-red-500/30 dark:bg-red-500/10">
-              <AlertCircle className="mx-auto mb-1.5 h-4 w-4 text-red-600 dark:text-red-300" />
-              <p className="font-medium text-red-800 dark:text-red-200">{historyError}</p>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                className="mt-2 h-7 text-xs"
-                onClick={() => void refreshHistory()}
+        ) : historyError ? (
+          <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-center text-xs">
+            <AlertCircle className="mx-auto mb-1.5 h-4 w-4 text-red-600 dark:text-red-300" />
+            <p className="font-medium text-red-800 dark:text-red-200">{historyError}</p>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="mt-2 h-7 text-xs"
+              onClick={() => void refreshHistory()}
+            >
+              Retry
+            </Button>
+          </div>
+        ) : conversations.length === 0 ? (
+          <div className="rounded-xl border border-dashed bg-surface/40 px-3 py-6 text-center">
+            <MessageSquare className="mx-auto mb-2 h-5 w-5 text-muted-foreground/70" />
+            <p className="text-xs font-medium text-foreground/85">
+              Your conversations will appear here.
+            </p>
+            <p className="mt-1 text-[11px] text-muted-foreground">
+              Ask a question to start saving history.
+            </p>
+          </div>
+        ) : (
+          conversations.map((c) => {
+            const isActive = activeId === c.id;
+            return (
+              <div
+                key={c.id}
+                className={cn(
+                  "group relative flex items-start gap-2 rounded-xl px-2.5 py-2 transition-colors",
+                  isActive ? "text-foreground" : "hover:bg-surface/70"
+                )}
               >
-                Retry
-              </Button>
-            </div>
-          ) : conversations.length === 0 ? (
-            <div className="rounded-xl border border-dashed bg-muted/25 px-3 py-6 text-center">
-              <MessageSquare className="mx-auto mb-2 h-5 w-5 text-muted-foreground/70" />
-              <p className="text-xs font-medium text-foreground/85">
-                Your conversations will appear here.
-              </p>
-              <p className="mt-1 text-[11px] text-muted-foreground">
-                Ask a question to start saving history.
-              </p>
-            </div>
-          ) : (
-            conversations.map((c) => {
-              const isActive = activeId === c.id;
-              return (
-                <div
-                  key={c.id}
-                  className={cn(
-                    "group flex items-start gap-2 rounded-xl border px-2.5 py-2 transition-colors",
-                    isActive
-                      ? "border-primary/25 bg-secondary text-secondary-foreground"
-                      : "border-transparent hover:border-border hover:bg-muted/60"
-                  )}
+                {isActive ? (
+                  <motion.span
+                    layoutId={`chat-history-pill-${mode}`}
+                    transition={SUBTLE_SPRING}
+                    className="absolute inset-0 rounded-xl border border-primary/20 bg-secondary"
+                  />
+                ) : null}
+                <button
+                  type="button"
+                  onClick={() => {
+                    void openConversation(c.id);
+                    setMobileHistoryOpen(false);
+                  }}
+                  className="relative z-10 min-w-0 flex-1 text-left"
+                  aria-current={isActive ? "true" : undefined}
                 >
-                  <button
-                    type="button"
-                    onClick={() => void openConversation(c.id)}
-                    className="min-w-0 flex-1 text-left"
-                    aria-current={isActive ? "true" : undefined}
-                  >
-                    <p className="truncate text-xs font-semibold leading-snug text-foreground">
-                      {c.title}
+                  <p className="truncate text-xs font-semibold leading-snug text-foreground">
+                    {c.title}
+                  </p>
+                  {c.lastMessagePreview ? (
+                    <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
+                      {c.lastMessagePreview}
                     </p>
-                    {c.lastMessagePreview ? (
-                      <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
-                        {c.lastMessagePreview}
-                      </p>
-                    ) : (
-                      <p className="mt-0.5 text-[11px] italic text-muted-foreground/80">
-                        No messages yet
-                      </p>
-                    )}
-                    <p className="mt-1 inline-flex items-center gap-1 text-[10px] text-muted-foreground">
-                      <Clock className="h-2.5 w-2.5" />
-                      {formatHistoryTimestamp(c.updated_at)}
+                  ) : (
+                    <p className="mt-0.5 text-[11px] italic text-muted-foreground/80">
+                      No messages yet
                     </p>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setPendingDeleteId(c.id)}
-                    aria-label={`Delete conversation ${c.title}`}
-                    className="mt-0.5 rounded-md p-1 text-muted-foreground/75 transition-colors hover:bg-destructive/10 hover:text-destructive"
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              );
-            })
-          )}
-        </div>
-      </Card>
+                  )}
+                  <p className="mt-1 inline-flex items-center gap-1 text-[10px] text-muted-foreground">
+                    <Clock className="h-2.5 w-2.5" />
+                    {formatHistoryTimestamp(c.updated_at)}
+                  </p>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPendingDeleteId(c.id)}
+                  aria-label={`Delete conversation ${c.title}`}
+                  className="relative z-10 mt-0.5 rounded-md p-1 text-muted-foreground/75 transition-colors hover:bg-destructive/10 hover:text-destructive"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            );
+          })
+        )}
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="grid gap-5 lg:grid-cols-[290px_1fr]">
+      {/* Desktop Saved History Sidebar */}
+      <Card className="hidden max-h-[700px] flex-col p-4 lg:flex">{historyPanel}</Card>
+
+      {/* Mobile Saved History Slide-Over Drawer */}
+      <AnimatePresence>
+        {mobileHistoryOpen ? (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.16 }}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setMobileHistoryOpen(false);
+            }}
+            className="fixed inset-0 z-50 flex bg-black/45 backdrop-blur-[2px] lg:hidden"
+          >
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Saved conversation history"
+              initial={{ x: "-100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "-100%" }}
+              transition={{ duration: 0.24, ease: CALM_EASE }}
+              className="flex h-full w-[86vw] max-w-[320px] flex-col border-r bg-card p-4 shadow-2xl"
+            >
+              <div className="mb-3 flex items-center justify-between border-b pb-2.5">
+                <span className="font-display text-xl text-foreground">History</span>
+                <button
+                  type="button"
+                  onClick={() => setMobileHistoryOpen(false)}
+                  aria-label="Close history drawer"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <div className="min-h-0 flex-1">{historyPanel}</div>
+            </motion.div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
 
       {/* Main Chat Pane */}
-      <Card className="flex h-[680px] flex-col overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b px-5 py-3">
+      <Card className="flex h-[calc(100svh-210px)] min-h-[540px] max-h-[720px] flex-col overflow-hidden shadow-[var(--shadow-elevated)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b bg-surface/40 px-4 py-3 sm:px-5">
           <div className="flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-primary" />
-            <span className="text-sm font-bold">
-              {mode === "conversation" ? `Scenario: ${scenario}` : "WordWise AI English Tutor"}
+            <button
+              type="button"
+              onClick={() => setMobileHistoryOpen(true)}
+              className="inline-flex h-8 items-center gap-1.5 rounded-full border border-input bg-card px-2.5 text-xs font-medium text-foreground hover:bg-muted lg:hidden"
+              aria-label="Open saved history"
+            >
+              <History className="h-3.5 w-3.5 text-primary" />
+              <span>History</span>
+            </button>
+            <Sparkles className="hidden h-4 w-4 text-primary sm:inline" />
+            <span className="text-sm font-semibold tracking-[-0.01em]">
+              {mode === "conversation" ? `Scenario: ${scenario}` : "WordWise AI Tutor"}
             </span>
-            <Badge variant="primary">{level}</Badge>
+            <Badge variant="primary" className="hidden sm:inline-flex">
+              {level}
+            </Badge>
           </div>
           {mode === "conversation" && messages.length >= 2 && activeId ? (
             <Button variant="outline" size="sm" onClick={onSummarize} disabled={summarizing}>
@@ -619,8 +713,11 @@ export function AiChatClient({
 
           {!loadingConversation &&
             messages.map((m) => (
-              <div
+              <motion.div
                 key={m.id}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.22, ease: CALM_EASE }}
                 className={cn("flex", m.role === "user" ? "justify-end" : "justify-start")}
               >
                 <div
@@ -628,11 +725,19 @@ export function AiChatClient({
                     "rounded-2xl px-4 py-3 text-sm leading-relaxed",
                     m.role === "user"
                       ? "max-w-[82%] whitespace-pre-wrap bg-foreground text-background shadow-[var(--shadow-card)]"
-                      : "w-full max-w-[92%] border bg-surface/65 text-foreground sm:max-w-[86%]"
+                      : "w-full max-w-[94%] border bg-surface/65 text-foreground sm:max-w-[86%]"
                   )}
                 >
                   {m.role === "assistant" ? (
-                    <AiResponse content={m.content} animate={Boolean(m.isNew)} />
+                    <>
+                      <AiResponse content={m.content} animate={Boolean(m.isNew)} />
+                      {streamingMsgId === m.id ? (
+                        <span
+                          aria-label="Generating"
+                          className="ml-1 inline-block h-2 w-2 animate-pulse rounded-full bg-primary align-middle"
+                        />
+                      ) : null}
+                    </>
                   ) : (
                     <p>{m.content}</p>
                   )}
@@ -646,16 +751,24 @@ export function AiChatClient({
                     {m.role === "assistant" ? (
                       <button
                         type="button"
-                        onClick={() => navigator.clipboard?.writeText(m.content)}
+                        onClick={() => handleCopy(m.id, m.content)}
                         aria-label="Copy response"
-                        className="inline-flex items-center gap-1 transition-opacity hover:opacity-100"
+                        className="inline-flex items-center gap-1 font-medium transition-opacity hover:opacity-100"
                       >
-                        <Copy className="h-3 w-3" /> Copy
+                        {copiedMsgId === m.id ? (
+                          <>
+                            <Check className="h-3 w-3 text-success" /> Copied
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3 w-3" /> Copy
+                          </>
+                        )}
                       </button>
                     ) : null}
                   </div>
                 </div>
-              </div>
+              </motion.div>
             ))}
 
           {sending && !streamingMsgId ? (
@@ -711,38 +824,71 @@ export function AiChatClient({
             e.preventDefault();
             void sendText(input);
           }}
-          className="flex items-end gap-2 border-t bg-card p-3"
+          className="border-t bg-surface/35 p-3 sm:p-4"
         >
-          <Textarea
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder={
-              mode === "conversation"
-                ? "Type your reply in English..."
-                : "Ask about a word, grammar rule, or sentence..."
-            }
-            className="min-h-11 max-h-32 flex-1 resize-none"
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && !e.shiftKey) {
-                e.preventDefault();
-                void sendText(input);
+          <div className="flex items-end gap-2 rounded-2xl border border-input bg-card p-2 shadow-[var(--shadow-card)] transition-all focus-within:border-primary focus-within:ring-3 focus-within:ring-primary/15">
+            <textarea
+              ref={composerRef}
+              rows={1}
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder={
+                mode === "conversation"
+                  ? "Reply in English…"
+                  : "Ask about a word, grammar rule, or sentence…"
               }
-            }}
-          />
-          {sending ? (
-            <Button
-              type="button"
-              variant="outline"
-              onClick={stopStreaming}
-              aria-label="Stop generating"
-            >
-              <Square className="h-3.5 w-3.5 fill-current" />
-            </Button>
-          ) : (
-            <Button type="submit" disabled={!input.trim() || loadingConversation} aria-label="Send message">
-              <Send className="h-4 w-4" />
-            </Button>
-          )}
+              className="max-h-[148px] min-h-[38px] flex-1 resize-none bg-transparent px-2 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.shiftKey) {
+                  e.preventDefault();
+                  void sendText(input);
+                }
+              }}
+            />
+            <AnimatePresence mode="wait" initial={false}>
+              {sending ? (
+                <motion.div
+                  key="stop"
+                  initial={{ scale: 0.8, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0.8, opacity: 0 }}
+                  transition={{ duration: 0.14 }}
+                >
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    className="h-9 w-9 rounded-xl p-0"
+                    onClick={stopStreaming}
+                    aria-label="Stop generating"
+                  >
+                    <Square className="h-3.5 w-3.5 fill-current" />
+                  </Button>
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="send"
+                  initial={{ scale: 0.8, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0.8, opacity: 0 }}
+                  transition={{ duration: 0.14 }}
+                >
+                  <Button
+                    type="submit"
+                    size="sm"
+                    className="h-9 w-9 rounded-xl p-0"
+                    disabled={!input.trim() || loadingConversation}
+                    aria-label="Send message"
+                  >
+                    <Send className="h-4 w-4" />
+                  </Button>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+          <p className="mt-1.5 px-1 text-[10px] text-muted-foreground">
+            Enter to send · Shift+Enter for new line
+          </p>
         </form>
       </Card>
 

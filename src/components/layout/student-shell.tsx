@@ -25,6 +25,7 @@ import {
 import { cn } from "@/lib/utils";
 import { ROUTES, SITE_CONFIG } from "@/config/site";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
+import { CommandPalette } from "@/components/shared/command-palette";
 import { CALM_EASE, PageTransition, SUBTLE_SPRING } from "@/components/shared/motion";
 import { signOutAction } from "@/app/actions/student";
 
@@ -264,9 +265,10 @@ export function StudentShell({
             </span>
           </div>
           <div className="flex items-center gap-2">
+            <CommandPalette isAdmin={isAdmin} />
             <Link
               href="/ai/tutor"
-              className="hidden rounded-full border border-input bg-card px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary sm:inline-flex"
+              className="hidden rounded-full border border-input bg-card px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary md:inline-flex"
             >
               AI Tutor
             </Link>

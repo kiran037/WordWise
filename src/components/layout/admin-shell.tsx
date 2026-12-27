@@ -26,6 +26,7 @@ import {
 import { cn } from "@/lib/utils";
 import { ROUTES, SITE_CONFIG } from "@/config/site";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
+import { CommandPalette } from "@/components/shared/command-palette";
 import { PageTransition, SUBTLE_SPRING } from "@/components/shared/motion";
 
 const ADMIN_NAV = [
@@ -207,7 +208,10 @@ export function AdminShell({
               <span className="font-semibold text-foreground">{sectionLabel}</span>
             </div>
           </div>
-          <ThemeToggle />
+          <div className="flex items-center gap-2">
+            <CommandPalette isAdmin />
+            <ThemeToggle />
+          </div>
         </header>
 
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
