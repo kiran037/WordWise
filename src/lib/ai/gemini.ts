@@ -122,6 +122,10 @@ function mapBackendError(error?: { code?: string; message?: string }): AiService
         401,
         "Please sign in again to continue using AI features."
       );
+    case "AUTH_CONFIG_MISMATCH":
+      return new AiServiceError("BACKEND_UNAVAILABLE", 503, msg);
+    case "AUTH_SERVICE_UNAVAILABLE":
+      return new AiServiceError("BACKEND_UNAVAILABLE", 502, msg);
     default:
       return new AiServiceError("UNKNOWN_ERROR", 502, msg);
   }

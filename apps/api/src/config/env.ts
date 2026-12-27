@@ -43,19 +43,23 @@ function isPlaceholder(value: string): boolean {
   );
 }
 
+function cleanEnv(raw: string | undefined): string {
+  return (raw ?? "").trim().replace(/^["']|["']$/g, "").trim();
+}
+
 export function getApiEnv(): ApiEnv {
-  const databaseUrl = (process.env.DATABASE_URL || "").trim();
+  const databaseUrl = cleanEnv(process.env.DATABASE_URL);
   const isDatabaseConfigured =
     (databaseUrl.startsWith("postgres://") || databaseUrl.startsWith("postgresql://")) &&
     !isPlaceholder(databaseUrl);
 
-  const supabaseUrl = (process.env.SUPABASE_URL || "").trim();
-  const supabasePublishableKey = (process.env.SUPABASE_PUBLISHABLE_KEY || "").trim();
-  const supabaseSecretKey = (process.env.SUPABASE_SECRET_KEY || "").trim();
-  const bootstrapSuperAdminEmail = (process.env.BOOTSTRAP_SUPER_ADMIN_EMAIL || "").trim();
+  const supabaseUrl = cleanEnv(process.env.SUPABASE_URL).replace(/\/+$/, "");
+  const supabasePublishableKey = cleanEnv(process.env.SUPABASE_PUBLISHABLE_KEY);
+  const supabaseSecretKey = cleanEnv(process.env.SUPABASE_SECRET_KEY);
+  const bootstrapSuperAdminEmail = cleanEnv(process.env.BOOTSTRAP_SUPER_ADMIN_EMAIL);
 
-  const geminiApiKey = (process.env.GEMINI_API_KEY || "").trim();
-  const geminiModel = (process.env.GEMINI_MODEL || "gemini-3.8-flash").trim();
+  const geminiApiKey = cleanEnv(process.env.GEMINI_API_KEY);
+  const geminiModel = cleanEnv(process.env.GEMINI_MODEL) || "gemini-3.8-flash";
   const geminiTimeoutMs = Math.max(10000, Number(process.env.GEMINI_TIMEOUT_MS ?? 60000) || 60000);
   const geminiInputPricePer1M = Math.max(0, Number(process.env.GEMINI_INPUT_PRICE_PER_1M ?? 0) || 0);
   const geminiOutputPricePer1M = Math.max(0, Number(process.env.GEMINI_OUTPUT_PRICE_PER_1M ?? 0) || 0);
