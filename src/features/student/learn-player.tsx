@@ -13,10 +13,14 @@ import type { EnrichedVocabularyWord } from "@/services/vocabulary.service";
 
 export function LearnSessionPlayer({
   words,
-  categoryName
+  categoryName,
+  pronunciationAccent = "en-US",
+  pronunciationRate = 1.0
 }: {
   words: EnrichedVocabularyWord[];
   categoryName: string;
+  pronunciationAccent?: string;
+  pronunciationRate?: number;
 }) {
   const [index, setIndex] = React.useState(0);
   const [flipped, setFlipped] = React.useState(false);
@@ -132,7 +136,13 @@ export function LearnSessionPlayer({
                       {current.pronunciation}
                     </span>
                   ) : null}
-                  <SpeakButton text={current.word} label="Pronounce" />
+                  <SpeakButton
+                    text={current.word}
+                    lang={pronunciationAccent}
+                    rate={pronunciationRate}
+                    label="Pronounce"
+                    showAccentToggle
+                  />
                 </div>
               </div>
 

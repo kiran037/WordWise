@@ -3,6 +3,7 @@
 import * as React from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { RotateCw, Shuffle, Sparkles, Volume2 } from "lucide-react";
+import { playPronunciation } from "@/lib/audio/pronunciation-player";
 import { CALM_EASE, FLIP_SPRING } from "@/components/shared/motion";
 import { cn } from "@/lib/utils";
 
@@ -152,12 +153,11 @@ export function SpatialWordPrism({ compact = false }: { compact?: boolean }) {
 
   function speak(e: React.MouseEvent) {
     e.stopPropagation();
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(current.word);
-      u.rate = 0.92;
-      window.speechSynthesis.speak(u);
-    }
+    void playPronunciation({
+      word: current.word,
+      accent: "en-US",
+      onStateChange: () => {}
+    });
   }
 
   return (

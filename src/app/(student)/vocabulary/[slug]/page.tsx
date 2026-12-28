@@ -66,6 +66,7 @@ export default async function WordDetailPage({
             lang={speechLang}
             rate={speechRate}
             autoPlay={autoPlayAudio}
+            showAccentToggle
           />
         </div>
 

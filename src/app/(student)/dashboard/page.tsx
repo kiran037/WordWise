@@ -160,7 +160,13 @@ export default async function DashboardPage() {
                     Explore <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                   <div className="rounded-lg bg-white/10 text-[#F6F3EC]">
-                    <SpeakButton text={data.wordOfTheDay.word} label="Listen" />
+                    <SpeakButton
+                      text={data.wordOfTheDay.word}
+                      lang={data.settings?.pronunciation_accent ?? "en-US"}
+                      rate={Number(data.settings?.pronunciation_rate ?? 1.0)}
+                      label="Listen"
+                      className="border-transparent bg-transparent text-[#F6F3EC] hover:bg-white/12"
+                    />
                   </div>
                   <LearnToggleButton
                     wordId={data.wordOfTheDay.id}

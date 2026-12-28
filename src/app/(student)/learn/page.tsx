@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { requireAuth } from "@/lib/permissions/rbac";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 import {
   getVisibleCategoriesWithProgress,
   listPublishedVocabulary
@@ -16,14 +17,19 @@ export default async function LearnPage({
   searchParams: Promise<{ category?: string }>;
 }) {
   const auth = await requireAuth();
-  const params = await searchParams;
-  const [categories, { items }] = await Promise.all([
+  const [params, supabase] = await Promise.all([searchParams, createSupabaseServerClient()]);
+  const [categories, { items }, { data: settings }] = await Promise.all([
     getVisibleCategoriesWithProgress(auth.userId),
     listPublishedVocabulary(auth.userId, {
       categorySlug: params.category || undefined,
       status: "all",
       pageSize: 48
-    })
+    }),
+    supabase
+      .from("user_settings")
+      .select("pronunciation_accent, pronunciation_rate")
+      .eq("user_id", auth.userId)
+      .maybeSingle()
   ]);
 
   const populatedCategories = categories.filter((c) => c.wordCount > 0);
@@ -64,7 +70,12 @@ export default async function LearnPage({
         ))}
       </div>
 
-      <LearnSessionPlayer words={items} categoryName={activeCategory?.name ?? "All Published Words"} />
+      <LearnSessionPlayer
+        words={items}
+        categoryName={activeCategory?.name ?? "All Published Words"}
+        pronunciationAccent={String(settings?.pronunciation_accent ?? "en-US")}
+        pronunciationRate={Number(settings?.pronunciation_rate ?? 1.0)}
+      />
     </div>
   );
 }

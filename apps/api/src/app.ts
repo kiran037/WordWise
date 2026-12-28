@@ -8,6 +8,7 @@ import { ApiError, errorHandler } from "./lib/errors.js";
 import { createRateLimiter } from "./lib/rate-limit.js";
 import { adminRouter } from "./routes/admin.js";
 import { aiRouter } from "./routes/ai.js";
+import { audioRouter } from "./routes/audio.js";
 import { authRouter } from "./routes/auth.js";
 import { healthRouter } from "./routes/health.js";
 import { quizRouter } from "./routes/quiz.js";
@@ -99,6 +100,7 @@ export function createApp() {
   // Versioned REST API routes
   app.use("/api/v1/health", healthRouter);
   app.use("/api/v1/auth", authRouter);
+  app.use("/api/v1/audio", audioRouter);
   app.use("/api/v1/student", studentRouter);
   app.use("/api/v1/quizzes", quizRouter);
   app.use("/api/v1/ai", aiRouter);
