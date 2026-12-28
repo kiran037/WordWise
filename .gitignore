@@ -8,15 +8,22 @@ Thumbs.db
 ehthumbs.db
 Desktop.ini
 
-# Dependencies & Build Artifacts (Next.js & Node API)
+# Dependencies & Build Artifacts (Next.js & Standalone Express API)
 node_modules/
 .next/
 dist/
 out/
 build/
 coverage/
+.turbo/
+.cache/
 *.tsbuildinfo
 next-env.d.ts
+
+# Test Artifacts & Temporary Output
+test-results/
+playwright-report/
+blob-report/
 
 # Editor & IDE Directories
 .vscode/
@@ -24,19 +31,49 @@ next-env.d.ts
 *.swp
 *.swo
 *~
+*.orig
+*.rej
 
-# Logs & Temporary Files
+# Logs, Crash Dumps & Temporary Files
 *.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
 *.tmp
 *.bak
-.cache/
 
-# Environment / Secrets (NEVER commit real credentials)
+# Python Cache (if local helper scripts are used)
+__pycache__/
+*.py[cod]
+
+# Environment Files, Credentials & Private Keys (NEVER commit real secrets)
 .env
 .env.*
 !.env.example
 !.env.template
+!**/.env.example
+!**/.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local Database Files & Dumps
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.sql.gz
+*.sql.bak
+
+# Deployment Generated Artifacts
+.vercel/
+.render/
 
 # Supabase Local Temp State
 supabase/.branches
 supabase/.temp
+
+# Local Marketing / Screenshot Launch Kit (kept locally, excluded from Git)
+linkedin-launch/
