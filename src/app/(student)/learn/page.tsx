@@ -5,6 +5,7 @@ import {
   listPublishedVocabulary
 } from "@/services/vocabulary.service";
 import { LearnSessionPlayer } from "@/features/student/learn-player";
+import { PageHeader } from "@/components/ui/primitives";
 import { cn } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -25,44 +26,42 @@ export default async function LearnPage({
     })
   ]);
 
-  const activeCategory = categories.find((c) => c.slug === params.category);
+  const populatedCategories = categories.filter((c) => c.wordCount > 0);
+  const activeCategory = populatedCategories.find((c) => c.slug === params.category);
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-extrabold tracking-tight">Focused Learn Mode</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Flip through vocabulary cards, listen to pronunciation, and mark mastered words.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-1.5">
+    <div className="space-y-5">
+      <PageHeader
+        title="Flashcards"
+        description="Tap or press Space to flip. Swipe or use arrow keys to move."
+      />
+
+      <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
+        <Link
+          href="/learn"
+          className={cn(
+            "shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors",
+            !params.category
+              ? "border-primary bg-secondary text-secondary-foreground"
+              : "border-input bg-card text-muted-foreground hover:text-foreground"
+          )}
+        >
+          All Words
+        </Link>
+        {populatedCategories.map((c) => (
           <Link
-            href="/learn"
+            key={c.id}
+            href={`/learn?category=${c.slug}`}
             className={cn(
-              "rounded-full border px-3 py-1 text-xs font-semibold",
-              !params.category
+              "shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors",
+              params.category === c.slug
                 ? "border-primary bg-secondary text-secondary-foreground"
-                : "border-input bg-card text-muted-foreground"
+                : "border-input bg-card text-muted-foreground hover:text-foreground"
             )}
           >
-            All Words
+            {c.name}
           </Link>
-          {categories.map((c) => (
-            <Link
-              key={c.id}
-              href={`/learn?category=${c.slug}`}
-              className={cn(
-                "rounded-full border px-3 py-1 text-xs font-semibold",
-                params.category === c.slug
-                  ? "border-primary bg-secondary text-secondary-foreground"
-                  : "border-input bg-card text-muted-foreground"
-              )}
-            >
-              {c.name}
-            </Link>
-          ))}
-        </div>
+        ))}
       </div>
 
       <LearnSessionPlayer words={items} categoryName={activeCategory?.name ?? "All Published Words"} />

@@ -99,11 +99,7 @@ export function LegacyMigrationCard() {
   }
 
   if (!snapshot) {
-    return (
-      <div className="rounded-xl border border-dashed bg-muted/40 p-4 text-xs text-muted-foreground">
-        No legacy WordWise v1 Local Storage records detected on this browser.
-      </div>
-    );
+    return null;
   }
 
   return (

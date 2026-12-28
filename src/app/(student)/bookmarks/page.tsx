@@ -5,7 +5,7 @@ import {
   getVisibleCategoriesWithProgress,
   listPublishedVocabulary
 } from "@/services/vocabulary.service";
-import { Badge, Card, EmptyState, Input, Select, difficultyBadgeVariant } from "@/components/ui/primitives";
+import { Badge, Card, EmptyState, Input, PageHeader, Select, difficultyBadgeVariant } from "@/components/ui/primitives";
 import { buttonVariants } from "@/components/ui/button";
 import { BookmarkToggleButton, LearnToggleButton } from "@/features/student/word-actions";
 import { cn } from "@/lib/utils";
@@ -29,21 +29,21 @@ export default async function BookmarksPage({
     getVisibleCategoriesWithProgress(auth.userId)
   ]);
 
+  const populatedCategories = categories.filter((c) => c.wordCount > 0);
+
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-extrabold tracking-tight">Bookmarked Words</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {items.length} saved words synced to your Supabase account.
-          </p>
-        </div>
-        {items.length >= 1 ? (
-          <Link href="/quiz?source=bookmarks" className={cn(buttonVariants())}>
-            <Brain className="h-4 w-4" /> Quiz Bookmarked Words
-          </Link>
-        ) : null}
-      </div>
+      <PageHeader
+        title="Bookmarks"
+        description={`${items.length} saved ${items.length === 1 ? "word" : "words"} ready for quick review.`}
+        actions={
+          items.length >= 1 ? (
+            <Link href="/quiz?source=bookmarks" className={cn(buttonVariants())}>
+              <Brain className="h-4 w-4" /> Quiz Bookmarks
+            </Link>
+          ) : null
+        }
+      />
 
       <Card className="p-4">
         <form method="GET" action="/bookmarks" className="grid gap-3 sm:grid-cols-3">
@@ -53,7 +53,7 @@ export default async function BookmarksPage({
           </div>
           <Select name="category" defaultValue={params.category ?? ""}>
             <option value="">All Categories</option>
-            {categories.map((c) => (
+            {populatedCategories.map((c) => (
               <option key={c.id} value={c.slug}>
                 {c.name}
               </option>

@@ -144,14 +144,14 @@ export function LearnSessionPlayer({
               </div>
             </div>
 
-            {/* BACK FACE */}
+            {/* BACK FACE (Dark-mode safe tonal surface) */}
             <div
               style={{ transform: "rotateY(180deg)" }}
-              className="backface-hidden absolute inset-0 flex flex-col justify-between rounded-[28px] border border-primary/25 bg-foreground p-7 text-background shadow-[var(--shadow-elevated)] sm:p-9"
+              className="backface-hidden absolute inset-0 flex flex-col justify-between rounded-[28px] border border-primary/25 bg-[#141210] p-7 text-[#F6F3EC] shadow-[var(--shadow-elevated)] dark:border-white/12 dark:bg-[#191B24] dark:text-[#F3EFE6] sm:p-9"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-display text-2xl italic">{current.word}</span>
-                <span className="rounded-full bg-background/12 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em]">
+                <span className="rounded-full bg-white/12 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em]">
                   {current.part_of_speech}
                 </span>
               </div>

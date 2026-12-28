@@ -1,5 +1,6 @@
 import { requireAuth } from "@/lib/permissions/rbac";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { PageHeader } from "@/components/ui/primitives";
 import { FeedbackForm, SettingsForm } from "@/features/student/settings-forms";
 import { LegacyMigrationCard } from "@/features/student/legacy-migration-banner";
 import type { UserSettingsRow } from "@/types/database";
@@ -17,12 +18,10 @@ export default async function SettingsPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-extrabold tracking-tight">Settings &amp; Preferences</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Personalize your theme, learning goals, pronunciation options, and data migration.
-        </p>
-      </div>
+      <PageHeader
+        title="Settings"
+        description="Personalize your theme, daily goal, and pronunciation."
+      />
       <SettingsForm initial={(data as UserSettingsRow | null) ?? null} />
       <LegacyMigrationCard />
       <FeedbackForm />

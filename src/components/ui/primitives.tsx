@@ -107,6 +107,39 @@ export function Label({ className, ...props }: React.LabelHTMLAttributes<HTMLLab
   return <label className={cn("text-xs font-semibold text-foreground", className)} {...props} />;
 }
 
+export function PageHeader({
+  eyebrow,
+  title,
+  description,
+  actions,
+  className
+}: {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  actions?: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={cn("flex flex-wrap items-end justify-between gap-4", className)}>
+      <div className="min-w-0">
+        {eyebrow ? (
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
+            {eyebrow}
+          </p>
+        ) : null}
+        <h1 className="font-display mt-0.5 text-4xl leading-[1.04] text-foreground sm:text-[42px]">
+          {title}
+        </h1>
+        {description ? (
+          <p className="mt-1.5 max-w-xl text-sm text-muted-foreground">{description}</p>
+        ) : null}
+      </div>
+      {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
+    </div>
+  );
+}
+
 export function ProgressBar({
   value,
   colorClass = "bg-primary",
@@ -121,17 +154,19 @@ export function ProgressBar({
   const clamped = Math.max(0, Math.min(100, Math.round(value)));
   return (
     <div
-      className={cn("h-2 w-full overflow-hidden rounded-full bg-muted", className)}
+      className={cn("h-1.5 w-full overflow-hidden rounded-full bg-muted", className)}
       role="progressbar"
       aria-valuenow={clamped}
       aria-valuemin={0}
       aria-valuemax={100}
       aria-label={label ?? "Progress"}
     >
-      <div
-        className={cn("h-full rounded-full transition-all duration-500 ease-out", colorClass)}
-        style={{ width: `${clamped}%` }}
-      />
+      {clamped > 0 ? (
+        <div
+          className={cn("h-full rounded-full transition-all duration-500 ease-out", colorClass)}
+          style={{ width: `${clamped}%` }}
+        />
+      ) : null}
     </div>
   );
 }

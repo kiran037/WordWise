@@ -34,23 +34,23 @@ export function AiInsightsCard({ initial }: { initial: Insights | null }) {
   }
 
   return (
-    <Card className="bg-surface p-6">
+    <Card className="bg-surface/70 p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="flex items-center gap-2 text-base font-bold">
-            <Sparkles className="h-4 w-4 text-primary" /> Your AI Learning Insights
+          <h2 className="flex items-center gap-2 text-[15px] font-semibold tracking-[-0.015em]">
+            <Sparkles className="h-4 w-4 text-primary" /> Learning Insights
           </h2>
-          <p className="text-xs text-muted-foreground">
-            Analyzes your actual WordWise progress &amp; quizzes—never fabricated statistics.
+          <p className="mt-0.5 text-xs text-muted-foreground">
+            Personalized study tips based on your recent words and quizzes.
           </p>
         </div>
-        <div className="flex gap-2">
-          <Link href="/ai" className="text-xs font-semibold text-primary hover:underline self-center">
+        <div className="flex items-center gap-3">
+          <Link href="/ai" className="text-xs font-semibold text-primary hover:underline">
             AI Studio →
           </Link>
-          <Button size="sm" onClick={onGenerate} disabled={loading}>
+          <Button size="sm" variant="outline" onClick={onGenerate} disabled={loading}>
             <Sparkles className="h-3.5 w-3.5" />
-            {loading ? "Analyzing..." : insights ? "Refresh Insights" : "Analyze My Progress"}
+            {loading ? "Analyzing..." : insights ? "Refresh" : "Analyze Progress"}
           </Button>
         </div>
       </div>

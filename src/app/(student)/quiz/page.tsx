@@ -3,7 +3,7 @@ import { requireAuth } from "@/lib/permissions/rbac";
 import { getVisibleCategoriesWithProgress } from "@/services/vocabulary.service";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { QuizSetupForm } from "@/features/student/quiz-client";
-import { Badge, Card } from "@/components/ui/primitives";
+import { Badge, Card, PageHeader } from "@/components/ui/primitives";
 import type { QuizAttemptRow } from "@/types/database";
 
 export const dynamic = "force-dynamic";
@@ -27,19 +27,18 @@ export default async function QuizSetupPage({
       .limit(5)
   ]);
 
+  const populatedCategories = categories.filter((c) => c.wordCount > 0);
   const recent = (recentRows ?? []) as QuizAttemptRow[];
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-extrabold tracking-tight">Interactive Quiz</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Configure a custom quiz across 6 question formats with secure server-side grading.
-        </p>
-      </div>
+      <PageHeader
+        title="Quizzes"
+        description="Choose a topic and format. Correct answers are revealed after submission."
+      />
 
       <QuizSetupForm
-        categories={categories}
+        categories={populatedCategories}
         defaultSource={params.source === "bookmarks" ? "bookmarks" : "all"}
       />
 

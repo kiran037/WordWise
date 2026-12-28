@@ -10,6 +10,7 @@ import {
   Card,
   EmptyState,
   Input,
+  PageHeader,
   Select,
   difficultyBadgeVariant
 } from "@/components/ui/primitives";
@@ -83,43 +84,49 @@ export default async function VocabularyPage({
     return `/vocabulary?${sp.toString()}`;
   };
 
+  const populatedCategories = categories.filter((c) => c.wordCount > 0);
+  const hasFilters = Boolean(params.q || params.category || difficulty || status !== "all" || sort !== "az");
+
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
-            Curated Collection
-          </p>
-          <h1 className="font-display mt-1 text-4xl leading-none text-foreground sm:text-5xl">
-            Vocabulary Library
-          </h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Showing {items.length} of {total} published vocabulary words.
-          </p>
-        </div>
-        <div className="inline-flex rounded-lg border bg-muted p-1">
-          <Link
-            href={buildUrl({ view: "grid", page: "1" })}
-            aria-label="Grid view"
-            className={cn(
-              "inline-flex h-8 w-8 items-center justify-center rounded-md",
-              viewMode === "grid" ? "bg-card text-foreground shadow-xs" : "text-muted-foreground"
-            )}
-          >
-            <LayoutGrid className="h-4 w-4" />
-          </Link>
-          <Link
-            href={buildUrl({ view: "list", page: "1" })}
-            aria-label="List view"
-            className={cn(
-              "inline-flex h-8 w-8 items-center justify-center rounded-md",
-              viewMode === "list" ? "bg-card text-foreground shadow-xs" : "text-muted-foreground"
-            )}
-          >
-            <List className="h-4 w-4" />
-          </Link>
-        </div>
-      </div>
+      <PageHeader
+        title="Vocabulary Library"
+        description={`${total} curated words · showing ${items.length} on page ${page} of ${totalPages}.`}
+        actions={
+          <div className="flex items-center gap-2">
+            {hasFilters ? (
+              <Link
+                href="/vocabulary"
+                className={cn(buttonVariants({ variant: "ghost", size: "sm" }))}
+              >
+                Reset
+              </Link>
+            ) : null}
+            <div className="inline-flex rounded-lg border bg-muted p-1">
+              <Link
+                href={buildUrl({ view: "grid", page: "1" })}
+                aria-label="Grid view"
+                className={cn(
+                  "inline-flex h-8 w-8 items-center justify-center rounded-md",
+                  viewMode === "grid" ? "bg-card text-foreground shadow-xs" : "text-muted-foreground"
+                )}
+              >
+                <LayoutGrid className="h-4 w-4" />
+              </Link>
+              <Link
+                href={buildUrl({ view: "list", page: "1" })}
+                aria-label="List view"
+                className={cn(
+                  "inline-flex h-8 w-8 items-center justify-center rounded-md",
+                  viewMode === "list" ? "bg-card text-foreground shadow-xs" : "text-muted-foreground"
+                )}
+              >
+                <List className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        }
+      />
 
       {/* Filter Form (SSR GET — shareable, fast, zero extra JS) */}
       <Card className="p-4">
@@ -136,7 +143,7 @@ export default async function VocabularyPage({
           </div>
           <Select name="category" defaultValue={params.category ?? ""}>
             <option value="">All Categories</option>
-            {categories.map((c) => (
+            {populatedCategories.map((c) => (
               <option key={c.id} value={c.slug}>
                 {c.name}
               </option>

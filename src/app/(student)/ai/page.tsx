@@ -16,7 +16,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getGeminiBackendStatus } from "@/lib/ai/gemini";
 import { FadeInItem, FadeInStagger } from "@/components/shared/motion";
 import { TiltCard } from "@/components/shared/spatial-3d";
-import { Badge, Card } from "@/components/ui/primitives";
+import { Badge, Card, PageHeader } from "@/components/ui/primitives";
 import { buttonVariants } from "@/components/ui/button";
 import { AiPreferencesForm } from "@/features/ai/ai-tools-client";
 import { cn } from "@/lib/utils";
@@ -25,14 +25,14 @@ import type { LearningLevel } from "@/lib/ai/schemas";
 export const dynamic = "force-dynamic";
 
 const AI_TOOLS = [
-  { href: "/ai/writing", title: "Writing Assistant", desc: "8 writing modes: grammar, tone, clarity, vocabulary & rewrites.", icon: PenTool },
-  { href: "/ai/smart-quiz", title: "Smart Quiz Generator", desc: "Custom Zod-validated quizzes using your real learning history.", icon: Brain },
-  { href: "/ai/conversation", title: "Conversation Practice", desc: "9 realistic scenarios with end-of-session grammar feedback.", icon: MessageCircle },
-  { href: "/ai/sentence-builder", title: "Sentence Builder", desc: "Contextual examples, fill-in-the-blank & word scramble practice.", icon: Type },
-  { href: "/ai/word-comparison", title: "Word Comparison", desc: "Compare confusing words side by side with memory tricks & quiz.", icon: GitCompare },
-  { href: "/ai/word-discovery", title: "Word Discovery", desc: "Find vocabulary using natural language prompts.", icon: Compass },
-  { href: "/ai/daily-plan", title: "Daily Learning Plan", desc: "Balanced study plans honoring your chosen time budget.", icon: CalendarCheck },
-  { href: "/revision", title: "Smart Revision (SRS)", desc: "Deterministic SM-2 spaced repetition review queue.", icon: Repeat }
+  { href: "/ai/writing", title: "Writing Assistant", desc: "Polish grammar, tone, clarity, and phrasing in 8 modes.", icon: PenTool },
+  { href: "/ai/smart-quiz", title: "Smart Quiz Generator", desc: "Custom quizzes built from your learning history.", icon: Brain },
+  { href: "/ai/conversation", title: "Conversation Practice", desc: "Role-play 9 real scenarios with end-of-session feedback.", icon: MessageCircle },
+  { href: "/ai/sentence-builder", title: "Sentence Builder", desc: "Context examples, fill-in-the-blank, and scrambles.", icon: Type },
+  { href: "/ai/word-comparison", title: "Word Comparison", desc: "Side-by-side differences, memory tricks, and quick check.", icon: GitCompare },
+  { href: "/ai/word-discovery", title: "Word Discovery", desc: "Describe an idea and discover the exact right word.", icon: Compass },
+  { href: "/ai/daily-plan", title: "Daily Learning Plan", desc: "A focused study plan matched to your available minutes.", icon: CalendarCheck },
+  { href: "/revision", title: "Smart Revision", desc: "Spaced repetition queue for lasting word recall.", icon: Repeat }
 ];
 
 export default async function AiStudioHubPage() {
@@ -50,34 +50,27 @@ export default async function AiStudioHubPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
-            AI Atelier
-          </p>
-          <h1 className="font-display mt-1 text-4xl leading-none text-foreground sm:text-5xl">
-            AI Learning Studio
-          </h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Powered by Google Gemini (<code>@google/genai</code>) with real-time streaming and RAG.
-          </p>
-        </div>
-        <Badge
-          variant={
-            aiStatus.state === "available"
-              ? "success"
+      <PageHeader
+        title="AI Learning Studio"
+        description="Interactive tools to practice writing, speaking, and lasting recall."
+        actions={
+          <Badge
+            variant={
+              aiStatus.state === "available"
+                ? "success"
+                : aiStatus.state === "unavailable"
+                  ? "danger"
+                  : "warning"
+            }
+          >
+            {aiStatus.state === "available"
+              ? "AI Ready"
               : aiStatus.state === "unavailable"
-                ? "danger"
-                : "warning"
-          }
-        >
-          {aiStatus.state === "available"
-            ? `Gemini Ready · ${aiStatus.model}`
-            : aiStatus.state === "unavailable"
-              ? "Backend API Offline"
-              : "Gemini Not Configured"}
-        </Badge>
-      </div>
+                ? "AI Service Offline"
+                : "Not Configured"}
+          </Badge>
+        }
+      />
 
       {!isConfigured ? (
         <Card className="border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-900 dark:text-amber-200">
@@ -95,27 +88,27 @@ export default async function AiStudioHubPage() {
         </Card>
       ) : null}
 
-      {/* Flagship AI Tutor Spotlight Card */}
-      <TiltCard className="group" maxTilt={3}>
+      {/* Flagship AI Tutor Spotlight Card (Dark-Mode Safe!) */}
+      <TiltCard className="group" maxTilt={2}>
         <Link href="/ai/tutor" className="block">
-          <div className="atelier-grid flex flex-col justify-between gap-6 rounded-[28px] border border-primary/20 bg-foreground p-7 text-background shadow-[var(--shadow-elevated)] sm:flex-row sm:items-center sm:p-9">
+          <div className="flex flex-col justify-between gap-6 rounded-[24px] border border-[#141210]/10 bg-[#141210] p-7 text-[#F6F3EC] shadow-[var(--shadow-elevated)] dark:border-white/10 dark:bg-[#191B24] dark:text-[#F3EFE6] sm:flex-row sm:items-center sm:p-8">
             <div className="max-w-xl">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-background/12 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em]">
-                <span className="h-1.5 w-1.5 rounded-full bg-ember" />
-                Flagship Experience
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#FF7A48]" />
+                Recommended
               </span>
               <h2 className="font-display mt-3 text-4xl leading-none sm:text-5xl">
                 AI English Tutor
               </h2>
-              <p className="mt-2.5 text-sm leading-relaxed opacity-80">
-                Real-time streamed tutoring grounded in our 546-word dictionary, tailored to your
-                level, with persistent saved conversations.
+              <p className="mt-2.5 text-sm leading-relaxed text-[#F6F3EC]/75">
+                Ask about meanings, grammar, or tone with instant streamed answers and saved
+                conversation history.
               </p>
             </div>
             <span
               className={cn(
                 buttonVariants({ size: "lg" }),
-                "shrink-0 bg-background text-foreground hover:bg-background/90"
+                "shrink-0 bg-[#F6F3EC] text-[#141210] hover:bg-white"
               )}
             >
               <Sparkles className="h-4 w-4 text-primary" /> Open Tutor{" "}

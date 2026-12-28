@@ -1,5 +1,6 @@
 import { requireAuth } from "@/lib/permissions/rbac";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { PageHeader } from "@/components/ui/primitives";
 import { ProfileForm } from "@/features/student/profile-form";
 
 export const dynamic = "force-dynamic";
@@ -15,12 +16,10 @@ export default async function ProfilePage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-extrabold tracking-tight">Profile &amp; Account</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Manage your display name, profile avatar, and password.
-        </p>
-      </div>
+      <PageHeader
+        title="Profile"
+        description="Manage your display name, avatar, and password."
+      />
       <ProfileForm
         userId={auth.userId}
         initialName={auth.fullName}

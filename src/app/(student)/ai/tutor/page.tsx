@@ -34,16 +34,13 @@ export default async function AiTutorPage({
       : selectedRes?.error ?? null;
 
   return (
-    <div className="space-y-4">
-      <div>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
-          AI Atelier
-        </p>
-        <h1 className="font-display mt-1 text-4xl leading-none text-foreground sm:text-5xl">
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h1 className="font-display text-3xl leading-none text-foreground sm:text-4xl">
           AI English Tutor
         </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Private, persistent conversations tailored to your English proficiency level.
+        <p className="text-xs text-muted-foreground">
+          Private, saved conversations adapted to your level.
         </p>
       </div>
       <AiChatClient

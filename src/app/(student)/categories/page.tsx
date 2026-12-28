@@ -2,22 +2,22 @@ import Link from "next/link";
 import { FolderKanban } from "lucide-react";
 import { requireAuth } from "@/lib/permissions/rbac";
 import { getVisibleCategoriesWithProgress } from "@/services/vocabulary.service";
-import { Card, EmptyState, ProgressBar } from "@/components/ui/primitives";
+import { Card, EmptyState, PageHeader, ProgressBar } from "@/components/ui/primitives";
 
 export const dynamic = "force-dynamic";
 
 export default async function CategoriesPage() {
   const auth = await requireAuth();
-  const categories = await getVisibleCategoriesWithProgress(auth.userId);
+  const categories = (await getVisibleCategoriesWithProgress(auth.userId)).filter(
+    (c) => c.wordCount > 0
+  );
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-extrabold tracking-tight">Vocabulary Categories</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Explore structured topics and track your mastery progress inside each collection.
-        </p>
-      </div>
+      <PageHeader
+        title="Categories"
+        description="Browse curated topics and track your mastery in each collection."
+      />
 
       {categories.length === 0 ? (
         <EmptyState

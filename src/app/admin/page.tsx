@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BookOpen, ClipboardList, FolderKanban, MessageSquare, Users } from "lucide-react";
 import { requirePermission } from "@/lib/permissions/rbac";
 import { getAdminOverviewMetrics } from "@/services/admin.service";
-import { Badge, Card, CardContent, CardHeader, CardTitle } from "@/components/ui/primitives";
+import { Badge, Card, CardContent, CardHeader, CardTitle, PageHeader } from "@/components/ui/primitives";
 
 export const dynamic = "force-dynamic";
 
@@ -12,17 +12,11 @@ export default async function AdminOverviewPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
-          Operations Console
-        </p>
-        <h1 className="font-display mt-1 text-4xl leading-none text-foreground sm:text-5xl">
-          Admin Dashboard
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Live platform metrics sourced directly from Supabase PostgreSQL.
-        </p>
-      </div>
+      <PageHeader
+        eyebrow="Operations"
+        title="Admin Dashboard"
+        description="Platform overview across learners, vocabulary content, quizzes, and feedback."
+      />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {[

@@ -254,21 +254,21 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Closing architectural CTA */}
+        {/* Closing CTA */}
         <section id="architecture" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
           <ScrollReveal>
             <div className="atelier-grid overflow-hidden rounded-[32px] border bg-card px-7 py-14 text-center shadow-[var(--shadow-card)] sm:px-12 sm:py-20">
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">
-                Crafted for real progress
+                Start Today
               </p>
               <h2 className="font-display mx-auto mt-3 max-w-2xl text-4xl leading-[1.03] text-foreground sm:text-6xl">
-                Real database persistence.
+                Learn fewer words.
                 <br />
-                Zero invented metrics.
+                Remember them longer.
               </h2>
               <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
-                Built on Next.js 16, standalone Express 5 TypeScript API, Drizzle ORM, Supabase
-                PostgreSQL with Row Level Security, and server-side Google Gemini with RAG.
+                Build lasting confidence with curated definitions, audio pronunciation, spaced
+                repetition, focused quizzes, and an AI tutor ready when you get stuck.
               </p>
               <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
                 <Link href={ROUTES.register} className={cn(buttonVariants({ size: "lg" }))}>

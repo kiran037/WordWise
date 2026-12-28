@@ -68,16 +68,14 @@ export default async function DashboardPage() {
   return (
     <div className="space-y-6">
       <LegacyMigrationCard />
-      <AiInsightsCard initial={initialInsights} />
 
-      {/* Editorial Hero Row */}
+      {/* Editorial Hero Row — Primary Focus Above the Fold */}
       <div className="grid gap-5 lg:grid-cols-[1.3fr_1fr]">
         <Card className="atelier-grid flex flex-col justify-between gap-6 p-6 sm:p-8">
           <div className="flex flex-wrap items-start justify-between gap-5">
             <div className="min-w-0 flex-1">
               <div className="inline-flex items-center gap-2">
                 <Badge variant="primary">
-                  <Sparkles className="h-3 w-3" />{" "}
                   {new Date().toLocaleDateString("en-US", {
                     weekday: "short",
                     month: "short",
@@ -95,8 +93,9 @@ export default async function DashboardPage() {
                 Welcome back, <em className="text-primary">{firstName}</em>
               </h1>
               <p className="mt-2.5 max-w-md text-sm leading-relaxed text-muted-foreground">
-                Live progress synced directly from Supabase. Keep steady momentum toward today&apos;s
-                goal of {data.dailyGoal} words.
+                {data.learnedToday >= data.dailyGoal
+                  ? "Daily goal complete. Keep reviewing or explore a new category."
+                  : `${data.dailyGoal - data.learnedToday} ${data.dailyGoal - data.learnedToday === 1 ? "word" : "words"} left to hit today's goal of ${data.dailyGoal}.`}
               </p>
             </div>
 
@@ -109,58 +108,58 @@ export default async function DashboardPage() {
             />
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 border-t pt-5">
+          <div className="flex flex-wrap items-center gap-2.5 border-t pt-5">
             <Link href="/learn" className={cn(buttonVariants())}>
-              <BookOpen className="h-4 w-4" /> Start Flashcards
+              <BookOpen className="h-4 w-4" /> Continue Flashcards
             </Link>
             <Link href="/quiz" className={cn(buttonVariants({ variant: "outline" }))}>
-              <Brain className="h-4 w-4" /> Take a Quiz
+              <Brain className="h-4 w-4" /> Quick Quiz
             </Link>
             <Link href="/ai/tutor" className={cn(buttonVariants({ variant: "ghost" }))}>
-              <Sparkles className="h-4 w-4 text-primary" /> Ask AI Tutor
+              <Sparkles className="h-4 w-4 text-primary" /> Ask Tutor
             </Link>
           </div>
         </Card>
 
-        {/* Interactive 3D Tilt Word of the Day */}
-        <TiltCard className="group h-full" maxTilt={5}>
-          <Card className="flex h-full flex-col justify-between overflow-hidden bg-foreground p-6 text-background shadow-[var(--shadow-elevated)] sm:p-7">
+        {/* Refined Tonal Word of the Day (Dark-Mode Safe!) */}
+        <TiltCard className="group h-full" maxTilt={4}>
+          <Card className="flex h-full flex-col justify-between overflow-hidden border-[#141210]/10 bg-[#141210] p-6 text-[#F6F3EC] shadow-[var(--shadow-elevated)] dark:border-white/10 dark:bg-[#191B24] dark:text-[#F3EFE6] sm:p-7">
             {data.wordOfTheDay ? (
               <>
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] opacity-75">
-                      <span className="h-1.5 w-1.5 rounded-full bg-ember" />
+                    <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#F6F3EC]/70">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#FF7A48]" />
                       Word of the Day
                     </span>
-                    <span className="rounded-full bg-background/12 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em]">
+                    <span className="rounded-full bg-white/12 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#F6F3EC]/90">
                       {data.wordOfTheDay.difficulty}
                     </span>
                   </div>
                   <h2 className="font-display mt-4 text-4xl leading-none tracking-[-0.02em] sm:text-5xl">
                     {data.wordOfTheDay.word}
                   </h2>
-                  <p className="mt-1.5 text-xs font-medium opacity-70">
+                  <p className="mt-1.5 text-xs font-medium text-[#F6F3EC]/65">
                     {data.wordOfTheDay.pronunciation} · {data.wordOfTheDay.part_of_speech}
                   </p>
-                  <p className="mt-4 text-sm leading-relaxed opacity-90">
+                  <p className="mt-4 text-sm leading-relaxed text-[#F6F3EC]/90">
                     {data.wordOfTheDay.definition}
                   </p>
-                  <blockquote className="mt-3 border-l-2 border-ember pl-3 text-xs italic opacity-75">
+                  <blockquote className="mt-3 border-l-2 border-[#FF7A48] pl-3 text-xs italic text-[#F6F3EC]/70">
                     &ldquo;{data.wordOfTheDay.example_sentence}&rdquo;
                   </blockquote>
                 </div>
-                <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-background/12 pt-4">
+                <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-white/12 pt-4">
                   <Link
                     href={`/vocabulary/${data.wordOfTheDay.slug ?? data.wordOfTheDay.word.toLowerCase()}`}
                     className={cn(
                       buttonVariants({ size: "sm" }),
-                      "bg-background text-foreground hover:bg-background/90"
+                      "bg-[#F6F3EC] text-[#141210] hover:bg-white"
                     )}
                   >
                     Explore <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
-                  <div className="rounded-lg bg-background/10 text-background">
+                  <div className="rounded-lg bg-white/10 text-[#F6F3EC]">
                     <SpeakButton text={data.wordOfTheDay.word} label="Listen" />
                   </div>
                   <LearnToggleButton
@@ -193,7 +192,7 @@ export default async function DashboardPage() {
             label: "Available Words",
             numeric: data.totalWords,
             suffix: "",
-            sub: `${data.categories.length} active categories`,
+            sub: `${data.categories.filter((c) => c.wordCount > 0).length} active topics`,
             icon: BookOpen,
             accent: "bg-secondary text-primary"
           },
@@ -369,7 +368,7 @@ export default async function DashboardPage() {
             </Link>
           </CardHeader>
           <CardContent className="space-y-3.5">
-            {data.categories.slice(0, 5).map((cat) => {
+            {data.categories.filter((cat) => cat.wordCount > 0).slice(0, 5).map((cat) => {
               const pct = cat.wordCount > 0 ? Math.round((cat.learnedCount / cat.wordCount) * 100) : 0;
               return (
                 <Link key={cat.id} href={`/categories/${cat.slug}`} className="group block space-y-1.5">
@@ -388,6 +387,9 @@ export default async function DashboardPage() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Personalized AI Insights tucked neatly below primary learning workflow */}
+      <AiInsightsCard initial={initialInsights} />
     </div>
   );
 }

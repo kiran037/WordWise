@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BarChart3, CheckCircle2, Flame, Target, Trophy } from "lucide-react";
 import { requireAuth } from "@/lib/permissions/rbac";
 import { getStudentDashboardData } from "@/services/student.service";
-import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle, EmptyState, ProgressBar } from "@/components/ui/primitives";
+import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle, EmptyState, PageHeader, ProgressBar } from "@/components/ui/primitives";
 import { ActivityBarChart, ScoreTrendChart } from "@/components/shared/svg-charts";
 
 export const dynamic = "force-dynamic";
@@ -22,12 +22,10 @@ export default async function ProgressPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-extrabold tracking-tight">Progress &amp; Analytics</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          All charts and metrics are calculated from your actual Supabase learning activity.
-        </p>
-      </div>
+      <PageHeader
+        title="Progress & Analytics"
+        description="Track your mastery, quiz accuracy, and study consistency over time."
+      />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[
@@ -78,18 +76,18 @@ export default async function ProgressPage() {
             <CardTitle>Category-Wise Progress</CardTitle>
             <CardDescription>Learned words per vocabulary category</CardDescription>
           </CardHeader>
-          <CardContent className="space-y-3">
-            {data.categories.map((c) => {
+          <CardContent className="space-y-3.5">
+            {data.categories.filter((c) => c.wordCount > 0).map((c) => {
               const pct = c.wordCount > 0 ? Math.round((c.learnedCount / c.wordCount) * 100) : 0;
               return (
-                <div key={c.id} className="space-y-1">
+                <div key={c.id} className="space-y-1.5">
                   <div className="flex justify-between text-xs">
                     <span className="font-semibold">{c.name}</span>
                     <span className="tabular-nums text-muted-foreground">
                       {c.learnedCount}/{c.wordCount} ({pct}%)
                     </span>
                   </div>
-                  <ProgressBar value={pct} />
+                  <ProgressBar value={pct} label={`${c.name} progress`} />
                 </div>
               );
             })}

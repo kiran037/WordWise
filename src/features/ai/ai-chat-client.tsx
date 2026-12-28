@@ -148,8 +148,17 @@ export function AiChatClient({
     };
   }, []);
 
+  const hasMountedRef = React.useRef(false);
+  const prevMsgCountRef = React.useRef(initialMessages.length);
   React.useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      return;
+    }
+    if (sending || messages.length > prevMsgCountRef.current) {
+      bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+    prevMsgCountRef.current = messages.length;
   }, [messages, sending]);
 
   function stopStreaming() {

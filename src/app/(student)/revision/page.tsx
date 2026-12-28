@@ -1,6 +1,6 @@
 import { requireAuth } from "@/lib/permissions/rbac";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { Card } from "@/components/ui/primitives";
+import { Card, PageHeader } from "@/components/ui/primitives";
 import { RevisionCardSession } from "@/features/ai/ai-tools-client";
 
 export const dynamic = "force-dynamic";
@@ -49,12 +49,10 @@ export default async function RevisionPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-extrabold tracking-tight">Smart Revision (Spaced Repetition)</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Deterministic SM-2 scheduling keeps reviews reliable without arbitrary AI-generated dates.
-        </p>
-      </div>
+      <PageHeader
+        title="Smart Revision"
+        description="Spaced repetition brings words back right before you forget them."
+      />
 
       <div className="grid gap-4 sm:grid-cols-3">
         <Card className="p-5">

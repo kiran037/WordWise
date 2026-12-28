@@ -150,11 +150,14 @@ export function ScoreTrendChart({
             />
             <text
               x={c.x}
-              y={Math.max(12, c.y - 10)}
+              y={Math.max(12, c.y - 11)}
               textAnchor="middle"
-              fontSize="10"
+              fontSize="10.5"
               fontWeight="600"
               fill="var(--foreground)"
+              stroke="var(--card)"
+              strokeWidth="4"
+              paintOrder="stroke"
             >
               {Math.round(c.value)}%
             </text>
