@@ -3,6 +3,7 @@ import { getApiEnv } from "../config/env.js";
 import { getAiCacheStats } from "../lib/ai-cache.js";
 import { getTaskPolicy } from "../lib/ai-router.js";
 import { sendOk } from "../lib/errors.js";
+import { getRedisStats } from "../lib/redis-cache.js";
 
 export const healthRouter = Router();
 
@@ -12,6 +13,8 @@ export const healthRouter = Router();
  */
 healthRouter.get("/", (_req, res) => {
   const env = getApiEnv();
+  const aiCache = getAiCacheStats();
+  const redis = getRedisStats();
   return sendOk(res, {
     service: "wordwise-api",
     version: "2.0.0-alpha.1",
@@ -25,7 +28,9 @@ healthRouter.get("/", (_req, res) => {
       geminiConfigured: env.isGeminiConfigured,
       geminiModel: getTaskPolicy("tutor").model,
       geminiStructuredModel: getTaskPolicy("smart_quiz").model,
-      aiCacheEntries: getAiCacheStats().entries
+      aiCacheEntries: aiCache.entries,
+      redisConfigured: redis.configured,
+      redisHitRatePct: redis.hitRatePct
     }
   });
 });

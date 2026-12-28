@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { hasRole, requirePermission, requireRole } from "@/lib/permissions/rbac";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { recordAdminAuditLog } from "@/services/audit.service";
+import { invalidatePublicCatalogCache } from "@/lib/cache/catalog-cache";
 import { parseCsvRows, slugifyText } from "@/lib/utils/learning";
 import {
   accountStatusSchema,
@@ -56,6 +57,7 @@ export async function saveVocabularyWordAction(
         targetId: existingId,
         metadata: { word: d.word, status: d.status }
       });
+      invalidatePublicCatalogCache();
       revalidatePath("/admin/vocabulary");
       revalidatePath("/vocabulary");
       return { ok: true, data: { id: existingId }, message: `Updated "${d.word}".` };
@@ -75,6 +77,7 @@ export async function saveVocabularyWordAction(
       targetId: data.id as string,
       metadata: { word: d.word, status: d.status }
     });
+    invalidatePublicCatalogCache();
     revalidatePath("/admin/vocabulary");
     revalidatePath("/vocabulary");
     return { ok: true, data: { id: data.id as string }, message: `Created "${d.word}".` };
@@ -100,6 +103,7 @@ export async function updateWordStatusAction(
       targetId: wordId,
       metadata: { status }
     });
+    invalidatePublicCatalogCache();
     revalidatePath("/admin/vocabulary");
     revalidatePath("/vocabulary");
     return { ok: true, message: `Word status updated to ${status}.` };
@@ -121,6 +125,7 @@ export async function deleteVocabularyWordAction(wordId: string): Promise<Action
       targetType: "vocabulary_word",
       targetId: wordId
     });
+    invalidatePublicCatalogCache();
     revalidatePath("/admin/vocabulary");
     revalidatePath("/vocabulary");
     return { ok: true, message: "Vocabulary word deleted." };
@@ -235,6 +240,7 @@ export async function bulkImportVocabularyAction(csvText: string): Promise<
       targetId: "csv_import",
       metadata: { imported, skipped, errorCount: errors.length }
     });
+    invalidatePublicCatalogCache();
     revalidatePath("/admin/vocabulary");
     revalidatePath("/vocabulary");
     return { ok: true, data: { imported, skipped, errors } };
@@ -292,6 +298,7 @@ export async function saveCategoryAction(
         metadata: { name: d.name }
       });
     }
+    invalidatePublicCatalogCache();
     revalidatePath("/admin/categories");
     revalidatePath("/categories");
     return { ok: true, message: existingId ? "Category updated." : "Category created." };
@@ -323,6 +330,7 @@ export async function deleteCategoryAction(categoryId: string): Promise<ActionRe
       targetType: "vocabulary_category",
       targetId: categoryId
     });
+    invalidatePublicCatalogCache();
     revalidatePath("/admin/categories");
     return { ok: true, message: "Category deleted." };
   } catch (err) {

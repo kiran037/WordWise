@@ -132,7 +132,7 @@ export function AdminShell({
       <aside
         aria-label="Admin navigation"
         className={cn(
-          "fixed inset-y-0 left-0 z-40 flex w-[252px] flex-col border-r bg-card/95 backdrop-blur-xl transition-transform duration-200 ease-out lg:translate-x-0",
+          "fixed inset-y-0 left-0 z-40 flex w-[252px] flex-col border-r bg-card transition-transform duration-200 ease-out lg:translate-x-0",
           open ? "translate-x-0 shadow-2xl" : "-translate-x-full"
         )}
       >
@@ -192,7 +192,7 @@ export function AdminShell({
       </aside>
 
       <div className="flex min-h-screen min-w-0 flex-1 flex-col lg:pl-[252px]">
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-4 border-b bg-card/80 px-4 backdrop-blur-xl sm:px-6">
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-4 border-b bg-card/90 px-4 backdrop-blur-md sm:px-6">
           <div className="flex items-center gap-3">
             <button
               type="button"

@@ -26,7 +26,7 @@ import { cn } from "@/lib/utils";
 import { ROUTES, SITE_CONFIG } from "@/config/site";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { CommandPalette } from "@/components/shared/command-palette";
-import { CALM_EASE, PageTransition, SUBTLE_SPRING } from "@/components/shared/motion";
+import { PageTransition, SUBTLE_SPRING } from "@/components/shared/motion";
 import { signOutAction } from "@/app/actions/student";
 
 const NAV_GROUPS = [
@@ -127,7 +127,7 @@ export function StudentShell({
       <aside
         aria-label="Student navigation"
         className={cn(
-          "fixed inset-y-0 left-0 z-40 flex w-[252px] flex-col border-r bg-card/95 backdrop-blur-xl transition-transform duration-200 ease-out lg:translate-x-0",
+          "fixed inset-y-0 left-0 z-40 flex w-[252px] flex-col border-r bg-card transition-transform duration-200 ease-out lg:translate-x-0",
           open ? "translate-x-0 shadow-2xl" : "-translate-x-full"
         )}
       >
@@ -250,7 +250,7 @@ export function StudentShell({
 
       {/* Main Column */}
       <div className="flex min-h-screen min-w-0 flex-1 flex-col lg:pl-[252px]">
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-4 border-b bg-card/80 px-4 backdrop-blur-xl sm:px-6">
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-4 border-b bg-card/90 px-4 backdrop-blur-md sm:px-6">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -294,7 +294,7 @@ export function StudentShell({
         {/* Native iOS-style mobile bottom tab bar */}
         <nav
           aria-label="Mobile quick navigation"
-          className="pb-safe fixed inset-x-0 bottom-0 z-20 flex items-center justify-around border-t bg-card/90 px-2 pt-1.5 backdrop-blur-xl lg:hidden"
+          className="pb-safe fixed inset-x-0 bottom-0 z-20 flex items-center justify-around border-t bg-card/95 px-2 pt-1.5 backdrop-blur-md lg:hidden"
         >
           {MOBILE_TABS.map(({ href, label, icon: Icon }) => {
             const active = pathname === href || pathname.startsWith(`${href}/`);
@@ -326,6 +326,3 @@ export function StudentShell({
     </div>
   );
 }
-
-// Re-export unused easing cleanly avoided; reference ensures tree-shake stability
-export { CALM_EASE };

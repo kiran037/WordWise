@@ -17,16 +17,16 @@ export default async function WordDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const auth = await requireAuth();
-  const { slug } = await params;
-  const { word, related } = await getWordBySlugForUser(auth.userId, slug);
+  const [{ slug }, supabase] = await Promise.all([params, createSupabaseServerClient()]);
+  const [{ word, related }, { data: userPrefs }] = await Promise.all([
+    getWordBySlugForUser(auth.userId, slug),
+    supabase
+      .from("user_settings")
+      .select("pronunciation_rate, pronunciation_accent, auto_play_audio")
+      .eq("user_id", auth.userId)
+      .maybeSingle()
+  ]);
   if (!word) notFound();
-
-  const supabase = await createSupabaseServerClient();
-  const { data: userPrefs } = await supabase
-    .from("user_settings")
-    .select("pronunciation_rate, pronunciation_accent, auto_play_audio")
-    .eq("user_id", auth.userId)
-    .maybeSingle();
   const speechRate = Number(userPrefs?.pronunciation_rate ?? 0.92);
   const speechLang = String(userPrefs?.pronunciation_accent ?? "en-US");
   const autoPlayAudio = Boolean(userPrefs?.auto_play_audio ?? false);

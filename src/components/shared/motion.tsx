@@ -30,9 +30,9 @@ export function PageTransition({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10 }}
+      initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.34, ease: CALM_EASE }}
+      transition={{ duration: 0.18, ease: CALM_EASE }}
       className={className}
     >
       {children}
@@ -53,7 +53,7 @@ export function FadeInStagger({
       animate="visible"
       variants={{
         hidden: {},
-        visible: { transition: { staggerChildren: 0.05, delayChildren: 0.04 } }
+        visible: { transition: { staggerChildren: 0.025, delayChildren: 0.02 } }
       }}
       className={className}
     >
@@ -72,8 +72,8 @@ export function FadeInItem({
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 12 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.38, ease: CALM_EASE } }
+        hidden: { opacity: 0, y: 8 },
+        visible: { opacity: 1, y: 0, transition: { duration: 0.24, ease: CALM_EASE } }
       }}
       className={className}
     >

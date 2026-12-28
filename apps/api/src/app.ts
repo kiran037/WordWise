@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import zlib from "node:zlib";
 import cors from "cors";
 import express from "express";
 import helmet from "helmet";
@@ -20,15 +21,55 @@ export function createApp() {
   app.disable("x-powered-by");
   app.use(helmet());
 
-  // Request correlation ID
+  // Request correlation ID + Server-Timing + slow-request observability (never logs secrets/PII)
   app.use((req, res, next) => {
     const incoming = req.headers["x-request-id"];
     const requestId =
       typeof incoming === "string" && incoming.length > 0 && incoming.length <= 64
         ? incoming
         : crypto.randomUUID();
+    const startNs = process.hrtime.bigint();
     res.locals.requestId = requestId;
     res.setHeader("X-Request-Id", requestId);
+
+    const origEnd = res.end.bind(res);
+    res.end = ((...args: Parameters<typeof origEnd>) => {
+      const durationMs = Number(process.hrtime.bigint() - startNs) / 1_000_000;
+      if (!res.headersSent) {
+        res.setHeader("Server-Timing", `total;dur=${durationMs.toFixed(1)}`);
+      }
+      if (durationMs > 400 && !req.path.includes("/stream")) {
+        console.warn(
+          `[WordWise HTTP Slow] requestId=${requestId} method=${req.method} path=${req.path} status=${res.statusCode} durationMs=${durationMs.toFixed(1)}`
+        );
+      }
+      return origEnd(...args);
+    }) as typeof res.end;
+
+    next();
+  });
+
+  // Zero-dependency Gzip compression for JSON payloads > 1 KB (bypasses SSE streams!)
+  app.use((req, res, next) => {
+    const accept = req.headers["accept-encoding"] ?? "";
+    if (!accept.includes("gzip") || req.path.includes("/stream")) return next();
+    const origJson = res.json.bind(res);
+    res.json = ((body: unknown) => {
+      const serialized = Buffer.from(JSON.stringify(body), "utf8");
+      if (serialized.length < 1024 || res.headersSent) {
+        return origJson(body);
+      }
+      try {
+        const gzipped = zlib.gzipSync(serialized, { level: zlib.constants.Z_BEST_SPEED });
+        res.setHeader("Content-Type", "application/json; charset=utf-8");
+        res.setHeader("Content-Encoding", "gzip");
+        res.setHeader("Vary", "Accept-Encoding");
+        res.setHeader("Content-Length", String(gzipped.length));
+        return res.send(gzipped);
+      } catch {
+        return origJson(body);
+      }
+    }) as typeof res.json;
     next();
   });
 

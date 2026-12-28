@@ -1,13 +1,18 @@
 import "server-only";
 
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { calculateLearningStreak, calculateScorePercentage } from "@/lib/utils/learning";
 import {
-  getVisibleCategoriesWithProgress,
-  getWordOfTheDayForUser,
-  type CategorySummary,
-  type EnrichedVocabularyWord
-} from "@/services/vocabulary.service";
+  getCachedPublishedWords,
+  getCachedVisibleCategories,
+  getCachedWordOfTheDay
+} from "@/lib/cache/catalog-cache";
+import {
+  calculateLearningStreak,
+  calculateScorePercentage,
+  getTodayUtcDateString,
+  selectDeterministicWordIndex
+} from "@/lib/utils/learning";
+import type { CategorySummary, EnrichedVocabularyWord } from "@/services/vocabulary.service";
 import type {
   QuizAttemptRow,
   UserActivityRow,
@@ -43,62 +48,76 @@ export interface StudentDashboardData {
 
 export async function getStudentDashboardData(userId: string): Promise<StudentDashboardData> {
   const supabase = await createSupabaseServerClient();
-  const todayStr = new Date().toISOString().slice(0, 10);
+  const todayStr = getTodayUtcDateString();
 
+  // Execute catalog reads (L1/Redis cached) + strictly user-scoped queries in ONE parallel batch
   const [
-    { count: totalWords },
+    publishedWords,
+    cachedCategories,
+    wotdWord,
     { data: progressRows },
-    { count: bookmarkedCount },
+    { data: bookmarkRows },
     { data: quizRows },
     { data: activityRows },
-    { data: settingsRow },
-    wordOfTheDay,
-    categories,
-    { data: publishedSample }
+    { data: settingsRow }
   ] = await Promise.all([
-    supabase
-      .from("vocabulary_words")
-      .select("id", { count: "exact", head: true })
-      .eq("status", "published"),
+    getCachedPublishedWords(),
+    getCachedVisibleCategories(),
+    getCachedWordOfTheDay(todayStr, selectDeterministicWordIndex),
     supabase
       .from("user_progress")
-      .select("word_id, is_learned, last_reviewed_at, updated_at")
+      .select("word_id, is_learned, times_reviewed, last_reviewed_at, updated_at")
       .eq("user_id", userId),
-    supabase
-      .from("bookmarks")
-      .select("id", { count: "exact", head: true })
-      .eq("user_id", userId),
+    supabase.from("bookmarks").select("word_id").eq("user_id", userId),
     supabase
       .from("quiz_attempts")
-      .select("*")
+      .select("id, difficulty, total_questions, correct_answers, score_percentage, time_taken, completed_at, started_at, status, quiz_type, incorrect_answers, category_id, user_id, question_types")
       .eq("user_id", userId)
       .eq("status", "completed")
       .order("completed_at", { ascending: false })
       .limit(50),
     supabase
       .from("user_activity")
-      .select("*")
+      .select("id, user_id, activity_type, metadata, created_at")
       .eq("user_id", userId)
       .order("created_at", { ascending: false })
       .limit(200),
-    supabase.from("user_settings").select("*").eq("user_id", userId).maybeSingle(),
-    getWordOfTheDayForUser(userId),
-    getVisibleCategoriesWithProgress(userId),
-    supabase
-      .from("vocabulary_words")
-      .select("*")
-      .eq("status", "published")
-      .order("word")
-      .limit(20)
+    supabase.from("user_settings").select("*").eq("user_id", userId).maybeSingle()
   ]);
 
   const progress = progressRows ?? [];
+  const bookmarkSet = new Set((bookmarkRows ?? []).map((b) => b.word_id as string));
   const learnedIds = new Set(
     progress.filter((p) => p.is_learned).map((p) => p.word_id as string)
   );
+  const progressByWord = new Map(progress.map((p) => [p.word_id as string, p]));
   const learnedToday = progress.filter(
     (p) => p.is_learned && typeof p.updated_at === "string" && p.updated_at.slice(0, 10) === todayStr
   ).length;
+
+  // Derive category mastery locally from cached catalog + user progress (saves 2 extra round trips!)
+  const learnedByCat = new Map<string, number>();
+  for (const w of publishedWords) {
+    if (learnedIds.has(w.id)) {
+      learnedByCat.set(w.category_id, (learnedByCat.get(w.category_id) ?? 0) + 1);
+    }
+  }
+  const categories: CategorySummary[] = cachedCategories.map((cat) => ({
+    ...cat,
+    learnedCount: learnedByCat.get(cat.id) ?? 0
+  }));
+
+  const wordOfTheDay: EnrichedVocabularyWord | null = wotdWord
+    ? {
+        ...wotdWord,
+        isLearned: learnedIds.has(wotdWord.id),
+        isBookmarked: bookmarkSet.has(wotdWord.id),
+        timesReviewed: Number(progressByWord.get(wotdWord.id)?.times_reviewed ?? 0)
+      }
+    : null;
+
+  const totalWords = publishedWords.length;
+  const bookmarkedCount = bookmarkSet.size;
 
   const quizzes = (quizRows ?? []) as QuizAttemptRow[];
   const quizzesCompleted = quizzes.length;
@@ -141,10 +160,14 @@ export async function getStudentDashboardData(userId: string): Promise<StudentDa
     weeklyActivity.push({ date: key, label, count: dayCounts.get(key) ?? 0 });
   }
 
-  // Recommend unlearned words from published vocabulary
-  const recommendedWords = ((publishedSample ?? []) as VocabularyWordRow[])
-    .filter((w) => !learnedIds.has(w.id))
-    .slice(0, 4);
+  // Recommend unlearned words directly from cached published catalog (zero extra DB query)
+  const recommendedWords: VocabularyWordRow[] = [];
+  for (const w of publishedWords) {
+    if (!learnedIds.has(w.id)) {
+      recommendedWords.push(w as VocabularyWordRow);
+      if (recommendedWords.length >= 4) break;
+    }
+  }
 
   const settings = (settingsRow as UserSettingsRow | null) ?? null;
 

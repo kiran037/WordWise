@@ -7,7 +7,9 @@ import {
   vocabWriteSchema
 } from "../lib/schemas.js";
 import { createAdminSupabaseClient, createUserSupabaseClient, writeAuditLog } from "../lib/supabase.js";
-import { requireAuth, requirePermission, requireRole } from "../middleware/auth.js";
+import { invalidateVocabRagCache } from "../lib/vocab-rag.js";
+import { redisDelKeys } from "../lib/redis-cache.js";
+import { invalidateAuthCacheForUser, requireAuth, requirePermission, requireRole } from "../middleware/auth.js";
 
 export const adminRouter = Router();
 adminRouter.use(requireAuth);
@@ -64,6 +66,7 @@ adminRouter.patch(
     const admin = createAdminSupabaseClient();
     const { error } = await admin.from("profiles").update({ account_status: status }).eq("id", targetUserId);
     if (error) throw new ApiError(400, "UPDATE_ERROR", "Could not update account status.");
+    invalidateAuthCacheForUser(targetUserId);
     await writeAuditLog({
       actorUserId: req.auth!.userId,
       action: status === "suspended" ? "user.suspend" : "user.reactivate",
@@ -108,6 +111,8 @@ adminRouter.post(
       .select("id, word, slug")
       .single();
     if (error) throw new ApiError(400, "VOCAB_CREATE_ERROR", error.message);
+    invalidateVocabRagCache();
+    void redisDelKeys("catalog:published-words", "catalog:visible-categories");
     await writeAuditLog({
       actorUserId: req.auth!.userId,
       action: "vocabulary.create",
@@ -149,6 +154,8 @@ adminRouter.patch(
       .select("id, word, slug")
       .single();
     if (error) throw new ApiError(400, "VOCAB_UPDATE_ERROR", error.message);
+    invalidateVocabRagCache();
+    void redisDelKeys("catalog:published-words", "catalog:visible-categories");
     await writeAuditLog({
       actorUserId: req.auth!.userId,
       action: "vocabulary.update",
@@ -167,6 +174,8 @@ adminRouter.delete(
     const sb = createUserSupabaseClient(req.auth!.accessToken);
     const { error } = await sb.from("vocabulary_words").delete().eq("id", id);
     if (error) throw new ApiError(400, "VOCAB_DELETE_ERROR", error.message);
+    invalidateVocabRagCache();
+    void redisDelKeys("catalog:published-words", "catalog:visible-categories");
     await writeAuditLog({
       actorUserId: req.auth!.userId,
       action: "vocabulary.delete",
@@ -197,6 +206,7 @@ adminRouter.post(
       .select("id, name, slug")
       .single();
     if (error) throw new ApiError(400, "CATEGORY_CREATE_ERROR", error.message);
+    void redisDelKeys("catalog:visible-categories");
     await writeAuditLog({
       actorUserId: req.auth!.userId,
       action: "category.create",

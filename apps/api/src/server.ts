@@ -21,6 +21,10 @@ const server = app.listen(env.port, () => {
   );
 });
 
+// Reuse persistent HTTP connections behind Render/reverse proxies cleanly
+server.keepAliveTimeout = 65_000;
+server.headersTimeout = 66_000;
+
 function shutdown(signal: string) {
   console.log(`[WordWise API] Received ${signal}, shutting down cleanly...`);
   server.close(() => {

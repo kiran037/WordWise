@@ -37,14 +37,16 @@ const AI_TOOLS = [
 
 export default async function AiStudioHubPage() {
   const auth = await requireAuth();
-  const aiStatus = await getGeminiBackendStatus();
-  const isConfigured = aiStatus.isConfigured;
   const supabase = await createSupabaseServerClient();
-  const { data: prefs } = await supabase
-    .from("ai_user_preferences")
-    .select("*")
-    .eq("user_id", auth.userId)
-    .maybeSingle();
+  const [aiStatus, { data: prefs }] = await Promise.all([
+    getGeminiBackendStatus(),
+    supabase
+      .from("ai_user_preferences")
+      .select("*")
+      .eq("user_id", auth.userId)
+      .maybeSingle()
+  ]);
+  const isConfigured = aiStatus.isConfigured;
 
   return (
     <div className="space-y-6">

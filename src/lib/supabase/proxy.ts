@@ -19,12 +19,20 @@ const PROTECTED_PREFIXES = [
   "/admin"
 ];
 
+function hasSupabaseAuthCookie(request: NextRequest): boolean {
+  return request.cookies.getAll().some((c) => c.name.includes("-auth-token"));
+}
+
 /**
- * Refreshes cookie-based Supabase Auth sessions on every request and redirects
- * unauthenticated visitors away from protected route groups.
+ * Refreshes cookie-based Supabase Auth sessions and redirects unauthenticated visitors
+ * away from protected route groups.
  *
- * Note: Role/permission authorization is ALWAYS verified again inside Server Components,
- * Route Handlers, Server Actions, and PostgreSQL RLS policies.
+ * PERFORMANCE:
+ * - Skips remote Auth calls entirely on public routes when no auth cookie is present.
+ * - Uses Supabase `getClaims()` (local ES256 JWKS verification in < 1 ms) instead of
+ *   a ~500-700 ms remote `/auth/v1/user` HTTP call on every navigation & prefetch.
+ * - Role/permission authorization is ALWAYS verified again inside Server Components,
+ *   Route Handlers, Server Actions, and PostgreSQL RLS policies.
  */
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -40,6 +48,18 @@ export async function updateSession(request: NextRequest) {
       const loginUrl = request.nextUrl.clone();
       loginUrl.pathname = ROUTES.login;
       loginUrl.searchParams.set("reason", "unconfigured");
+      return NextResponse.redirect(loginUrl);
+    }
+    return response;
+  }
+
+  // Fast path: anonymous visitor on public pages or API health checks — zero network RTT
+  const hasCookie = hasSupabaseAuthCookie(request);
+  if (!hasCookie) {
+    if (isProtected) {
+      const loginUrl = request.nextUrl.clone();
+      loginUrl.pathname = ROUTES.login;
+      loginUrl.searchParams.set("next", pathname);
       return NextResponse.redirect(loginUrl);
     }
     return response;
@@ -62,12 +82,11 @@ export async function updateSession(request: NextRequest) {
     }
   });
 
-  // Always use getUser() so the JWT is verified server-side with Supabase Auth
-  const {
-    data: { user }
-  } = await supabase.auth.getUser();
+  // Cryptographically verify JWT via ES256 JWKS (`getClaims`) — refreshes automatically if expired
+  const { data: claimsData, error: claimsError } = await supabase.auth.getClaims();
+  const isAuthenticated = !claimsError && Boolean(claimsData?.claims?.sub);
 
-  if (!user && isProtected) {
+  if (!isAuthenticated && isProtected) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = ROUTES.login;
     loginUrl.searchParams.set("next", pathname);

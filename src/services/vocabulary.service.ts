@@ -1,6 +1,11 @@
 import "server-only";
 
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import {
+  getCachedPublishedWords,
+  getCachedVisibleCategories,
+  getCachedWordOfTheDay
+} from "@/lib/cache/catalog-cache";
 import { getTodayUtcDateString, selectDeterministicWordIndex, slugifyText } from "@/lib/utils/learning";
 import type {
   DifficultyLevel,
@@ -32,28 +37,26 @@ export interface EnrichedVocabularyWord extends VocabularyWordWithCategory {
 
 export async function getVisibleCategoriesWithProgress(userId: string): Promise<CategorySummary[]> {
   const supabase = await createSupabaseServerClient();
-  const [{ data: categories }, { data: words }, { data: progress }] = await Promise.all([
-    supabase.from("vocabulary_categories").select("*").eq("is_visible", true).order("name"),
-    supabase.from("vocabulary_words").select("id, category_id").eq("status", "published"),
+  const [categories, words, { data: progress }] = await Promise.all([
+    getCachedVisibleCategories(),
+    getCachedPublishedWords(),
     supabase.from("user_progress").select("word_id").eq("user_id", userId).eq("is_learned", true)
   ]);
 
   const learnedSet = new Set((progress ?? []).map((p) => p.word_id as string));
-  const counts = new Map<string, { total: number; learned: number }>();
+  const learnedByCat = new Map<string, number>();
 
-  for (const w of words ?? []) {
-    const cid = w.category_id as string;
-    const entry = counts.get(cid) ?? { total: 0, learned: 0 };
-    entry.total += 1;
-    if (learnedSet.has(w.id as string)) entry.learned += 1;
-    counts.set(cid, entry);
+  for (const w of words) {
+    if (learnedSet.has(w.id)) {
+      learnedByCat.set(w.category_id, (learnedByCat.get(w.category_id) ?? 0) + 1);
+    }
   }
 
-  return (categories ?? []).map((cat) => {
-    const row = cat as VocabularyCategoryRow;
-    const stat = counts.get(row.id) ?? { total: 0, learned: 0 };
-    return { ...row, wordCount: stat.total, learnedCount: stat.learned };
-  });
+  return categories.map((cat) => ({
+    ...cat,
+    wordCount: cat.wordCount,
+    learnedCount: learnedByCat.get(cat.id) ?? 0
+  }));
 }
 
 export async function listPublishedVocabulary(
@@ -64,11 +67,8 @@ export async function listPublishedVocabulary(
   const page = Math.max(1, filters.page ?? 1);
   const pageSize = Math.min(48, Math.max(1, filters.pageSize ?? 18));
 
-  const [{ data: rawWords }, { data: progressRows }, { data: bookmarkRows }] = await Promise.all([
-    supabase
-      .from("vocabulary_words")
-      .select("*, category:vocabulary_categories(id, name, slug, icon, color)")
-      .eq("status", "published"),
+  const [rawWords, { data: progressRows }, { data: bookmarkRows }] = await Promise.all([
+    getCachedPublishedWords(),
     supabase
       .from("user_progress")
       .select("word_id, is_learned, times_reviewed")
@@ -85,8 +85,7 @@ export async function listPublishedVocabulary(
   }
   const bookmarkSet = new Set((bookmarkRows ?? []).map((b) => b.word_id as string));
 
-  let items: EnrichedVocabularyWord[] = (rawWords ?? []).map((row) => {
-    const w = row as VocabularyWordWithCategory;
+  let items: EnrichedVocabularyWord[] = rawWords.map((w) => {
     const prog = progressMap.get(w.id);
     return {
       ...w,
@@ -215,37 +214,7 @@ export async function getWordBySlugForUser(
 export async function getWordOfTheDayForUser(userId: string): Promise<EnrichedVocabularyWord | null> {
   const supabase = await createSupabaseServerClient();
   const today = getTodayUtcDateString();
-
-  const { data: pinned } = await supabase
-    .from("word_of_the_day")
-    .select("word_id")
-    .eq("day_date", today)
-    .maybeSingle();
-
-  let selectedWord: VocabularyWordWithCategory | null = null;
-
-  if (pinned?.word_id) {
-    const { data: pinnedWord } = await supabase
-      .from("vocabulary_words")
-      .select("*, category:vocabulary_categories(id, name, slug, icon, color)")
-      .eq("id", pinned.word_id)
-      .eq("status", "published")
-      .maybeSingle();
-    selectedWord = (pinnedWord as VocabularyWordWithCategory | null) ?? null;
-  }
-
-  if (!selectedWord) {
-    const { data: publishedWords } = await supabase
-      .from("vocabulary_words")
-      .select("*, category:vocabulary_categories(id, name, slug, icon, color)")
-      .eq("status", "published")
-      .order("word");
-
-    const list = (publishedWords ?? []) as VocabularyWordWithCategory[];
-    if (list.length === 0) return null;
-    const idx = selectDeterministicWordIndex(today, list.length);
-    selectedWord = list[idx] ?? list[0] ?? null;
-  }
+  const selectedWord = await getCachedWordOfTheDay(today, selectDeterministicWordIndex);
 
   if (!selectedWord) return null;
 

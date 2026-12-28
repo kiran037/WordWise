@@ -44,17 +44,17 @@ export const dynamic = "force-dynamic";
 
 export default async function DashboardPage() {
   const auth = await requireAuth();
-  const [data, supabase] = await Promise.all([
+  const supabase = await createSupabaseServerClient();
+  const [data, { data: savedInsightRow }] = await Promise.all([
     getStudentDashboardData(auth.userId),
-    createSupabaseServerClient()
+    supabase
+      .from("ai_learning_recommendations")
+      .select("insights")
+      .eq("user_id", auth.userId)
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle()
   ]);
-  const { data: savedInsightRow } = await supabase
-    .from("ai_learning_recommendations")
-    .select("insights")
-    .eq("user_id", auth.userId)
-    .order("created_at", { ascending: false })
-    .limit(1)
-    .maybeSingle();
   const initialInsights = (savedInsightRow?.insights ?? null) as ComponentProps<
     typeof AiInsightsCard
   >["initial"];
